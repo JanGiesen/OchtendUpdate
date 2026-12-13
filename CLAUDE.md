@@ -22,8 +22,9 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 
 ## Vaste keuzes van Jan
 
-- Naam: **OchtendUpdate**. Afleveringtitel: `OchtendUpdate: <weekdag> <d> <maand>` (bijv. "OchtendUpdate: vrijdag 11 december").
+- Naam van de podcast: **OchtendUpdate**. Titel van een aflevering (het veld `titel` in het draaiboek): **`<Weekdag> <d> <Maand> (#<n>)`**, met hoofdletters, bijv. "Vrijdag 11 December (#0)". De datum is de dag waar de aflevering over gaat. `<n>` = het aantal bestaande mappen in `archief/` met een `draaiboek.json` vóór deze dag (de proef van 11 december is #0, de eerste echte aflevering #1).
 - De eerste stemtekst begint altijd met **"Goedemorgen Jan! Dit is de OchtendUpdate, over <weekdag> <dag> <maand>."** gevolgd door een voorproefje.
+- Programma's: de zes talkshows, Nieuwsuur, **Bureau Buitenland** en **Boekestijn en De Wijk** (zie `programmas` in de voorkeuren; geef ze mee met `--programmas`). Met het Oog op Morgen zit niet in de bron en doet niet mee.
 - Inhoud: de belangrijkste momenten; extra aandacht voor **tv en media, tech en AI**; **geen sport** (een moment dat iedereen gezien heeft mag wel).
 - Lengte: richtlengte 10–12 minuten; **mag tot 15** als er genoeg sterke fragmenten zijn (meer fragmenten, niet meer praatjes).
 
@@ -46,11 +47,12 @@ De dagelijkse taak hoeft dus alleen de briefing en het draaiboek te maken:
 
 1. **Ophalen.** Zorg dat de repo JanGiesen/OchtendUpdate in de sessie zit (add_repo, push) en clone main.
 2. **Briefing** volgens `skill/SKILL.md` (stappen 1–4), met `config/voorkeuren.json` als voorkeuren:
-   `python3 -I skill/scripts/gisteren.py gisteren`. Op maandag is "gisteren" zondag. Lees elke uitzending
+   `python3 -I skill/scripts/gisteren.py gisteren --programmas <de slugs uit config/voorkeuren.json, met komma's>` (zonder die optie doen Bureau Buitenland en Boekestijn en De Wijk niet mee). Op maandag is "gisteren" zondag. Lees elke uitzending
    helemaal, logboek per uitzending, `wrijving` als vangnet. Is er gisteren niets uitgezonden, stop dan en meld dat.
 3. **Draaiboek** volgens SKILL.md ("De podcast") en de opbouw hierboven, inclusief het vandaag-blok uit de Wekdienst. Elke stemtekst vóór een
    fragment noemt het programma zoals het script het herkent: "Renze", "Nieuwsuur", "Sven op één" (Café
-   Kockelmann valt onder Sven op 1), "Eva", "Pauw en De Wit", "Buitenhof", "WNL op Zondag".
+   Kockelmann valt onder Sven op 1), "Eva", "Pauw en De Wit", "Buitenhof", "WNL op Zondag", "Bureau Buitenland",
+   "Boekestijn en De Wijk".
 4. **Controleren** (kost niets, kan in de cloud):
    `TALKSHOW_MAP=config python3 -I skill/scripts/maak_podcast.py controleer archief/<dag>/draaiboek.json`
    tot er geen `LET OP` en geen fout meer staat.

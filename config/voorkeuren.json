@@ -14,7 +14,9 @@
     "nieuwsuur",
     "sven-op-1",
     "buitenhof",
-    "wnl-op-zondag"
+    "wnl-op-zondag",
+    "bureau-buitenland",
+    "boekestijn-de-wijk"
   ],
   "podcast": "vragen",
   "dienst": "azure",
@@ -24,6 +26,6 @@
   "azure_regio": "swedencentral",
   "podcastnaam": "OchtendUpdate",
   "begroeting": "Goedemorgen Jan!",
-  "opmerking": "Elke aflevering heet 'OchtendUpdate: <dag>' en de eerste tekst van de stem begint met de begroeting. Richtlengte 10-12 minuten; mag tot 15 als er genoeg sterke fragmenten zijn. Sluit af met het blok 'Wat kun je vandaag verwachten?' uit de NOS Wekdienst van vandaag (in eigen woorden, zonder sport).",
+  "opmerking": "De titel van een aflevering is '<Weekdag> <d> <Maand> (#<nummer>)', bijv. 'Vrijdag 11 December (#0)' en de eerste tekst van de stem begint met de begroeting. Richtlengte 10-12 minuten; mag tot 15 als er genoeg sterke fragmenten zijn. Sluit af met het blok 'Wat kun je vandaag verwachten?' uit de NOS Wekdienst van vandaag (in eigen woorden, zonder sport).",
   "max_minuten": 15
 }
