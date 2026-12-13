@@ -26,6 +26,6 @@
   "azure_regio": "swedencentral",
   "podcastnaam": "OchtendUpdate",
   "begroeting": "Goedemorgen Jan!",
-  "opmerking": "De titel van een aflevering is '<Weekdag> <d> <Maand> (#<nummer>)', bijv. 'Vrijdag 11 December (#0)' en de eerste tekst van de stem begint met de begroeting. Richtlengte 10-12 minuten; mag tot 15 als er genoeg sterke fragmenten zijn. Sluit af met het blok 'Wat kun je vandaag verwachten?' uit de NOS Wekdienst van vandaag (in eigen woorden, zonder sport).",
+  "opmerking": "De titel van een aflevering is '<Weekdag> <d> <Maand> (#<nummer>)' met de dag waarop Jan luistert (de dag na de uitzendingen), bijv. 'Maandag 14 December (#1)'. 'Vrijdag 11 December (#0)' en de eerste tekst van de stem begint met de begroeting. Richtlengte 10-12 minuten; mag tot 15 als er genoeg sterke fragmenten zijn. Sluit af met het blok 'Wat kun je vandaag verwachten?' uit de NOS Wekdienst van vandaag (in eigen woorden, zonder sport).",
   "max_minuten": 15
 }

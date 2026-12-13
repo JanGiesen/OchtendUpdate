@@ -22,7 +22,7 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 
 ## Vaste keuzes van Jan
 
-- Naam van de podcast: **OchtendUpdate**. Titel van een aflevering (het veld `titel` in het draaiboek): **`<Weekdag> <d> <Maand> (#<n>)`**, met hoofdletters, bijv. "Vrijdag 11 December (#0)". De datum is de dag waar de aflevering over gaat. `<n>` = het aantal bestaande mappen in `archief/` met een `draaiboek.json` vóór deze dag (de proef van 11 december is #0, de eerste echte aflevering #1).
+- Naam van de podcast: **OchtendUpdate**. Titel van een aflevering (het veld `titel` in het draaiboek): **`<Weekdag> <d> <Maand> (#<n>)`**, met hoofdletters, waarbij de datum de dag is waarop Jan luistert, dus de dag ná de uitzendingen (de dag waarop de aflevering verschijnt). Voorbeeld: de aflevering over de uitzendingen van zondag 13 december heet "Maandag 14 December (#1)". `<n>` = het aantal bestaande mappen in `archief/` met een `draaiboek.json` vóór deze (de proef is #0, de eerste echte aflevering, maandag 14 december, is #1). De mapnaam in `archief/` blijft de dag van de uitzendingen.
 - De eerste stemtekst begint altijd met **"Goedemorgen Jan! Dit is de OchtendUpdate, over <weekdag> <dag> <maand>."** gevolgd door een voorproefje.
 - Programma's: de zes talkshows, Nieuwsuur, **Bureau Buitenland** en **Boekestijn en De Wijk** (zie `programmas` in de voorkeuren; geef ze mee met `--programmas`). Met het Oog op Morgen zit niet in de bron en doet niet mee.
 - Inhoud: de belangrijkste momenten; extra aandacht voor **tv en media, tech en AI**; **geen sport** (een moment dat iedereen gezien heeft mag wel).
