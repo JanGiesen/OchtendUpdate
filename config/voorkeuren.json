@@ -1,0 +1,28 @@
+{
+  "onderwerpen": [
+    "tv en media",
+    "tech",
+    "AI"
+  ],
+  "liever_niet": [
+    "sport"
+  ],
+  "programmas": [
+    "eva",
+    "renze",
+    "pauw-de-wit",
+    "nieuwsuur",
+    "sven-op-1",
+    "buitenhof",
+    "wnl-op-zondag"
+  ],
+  "podcast": "vragen",
+  "dienst": "azure",
+  "minuten": 10,
+  "stem": "nl-NL-MaartenNeural",
+  "stem_naam": "Maarten (Azure)",
+  "azure_regio": "swedencentral",
+  "podcastnaam": "OchtendUpdate",
+  "begroeting": "Goedemorgen Jan!",
+  "opmerking": "Elke aflevering heet 'OchtendUpdate: <dag>' en de eerste tekst van de stem begint met de begroeting."
+}

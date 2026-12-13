@@ -1,0 +1,9 @@
+# Sleutels horen nooit in deze (publieke) repo
+*-sleutel
+.env
+*.key
+# Werkbestanden
+uitzendingen/
+*.deels
+.DS_Store
+__pycache__/
