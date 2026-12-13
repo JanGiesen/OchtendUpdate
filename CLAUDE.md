@@ -15,8 +15,8 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 | Feed-scripts, cover | `tools/` |
 | Briefings, draaiboeken, bronnen | `archief/JJJJ-MM-DD/` |
 | Online feed (alleen laatste 7 mp3's) | tak `gh-pages` → https://jangiesen.github.io/OchtendUpdate/feed.xml |
-| API-sleutels (Azure, ElevenLabs) | **alleen** op Jan's Mac: `/Users/jangiesen/Vibecoding/GisterenGehoord/` |
-| Werkmap op de Mac (sleutels, uitzendingen-cache, dagmappen) | `/Users/jangiesen/Vibecoding/GisterenGehoord/` (in device_bash: `$HOME/mnt/GisterenGehoord`) |
+| Azure-sleutel | GitHub-secret `AZURE_SPEECH_KEY` (voor de Action) en op Jan's Mac |
+| Werkmap op de Mac (noodroute; sleutels, uitzendingen-cache) | `/Users/jangiesen/Vibecoding/GisterenGehoord/` (in device_bash: `$HOME/mnt/GisterenGehoord`) |
 
 **Nooit sleutels in deze repo zetten** (de repo is publiek). Lees de sleutelbestanden ook niet uit.
 
@@ -28,24 +28,44 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 - Stem: **Azure, `nl-NL-MaartenNeural`**, regio `swedencentral` (gratis F0, 500k tekens/maand; een aflevering ≈ 1.700). Alleen standaard neurale stemmen vallen onder F0, niet de MAI-/HD-stemmen.
 - ElevenLabs (gratis plan) werkt niet voor de podcast: bibliotheekstemmen en muziek mogen daar niet via de API.
 
-## Dagelijkse run
+## Dagelijkse run (in de cloud, Mac hoeft niet aan)
 
-1. **Ophalen.** Clone main (`--depth 1`) en de tak gh-pages naar een aparte map (`git clone --depth 1 -b gh-pages <url> ../site`).
-2. **Mac bijwerken** (alleen als het verschilt): `skill/scripts/*.py` en `tools/haal_uitzendingen.py` → Mac `skill/scripts/`; `config/voorkeuren.json` en `config/bedje.mp3` → Mac-werkmap (root). Via `/mnt/user-data/outputs` + `device_commit_files`.
-3. **Briefing** volgens `skill/SKILL.md` (stappen 1–4): `python3 -I skill/scripts/gisteren.py gisteren` (kan in de cloud). Op maandag is "gisteren" zondag. Lees elke uitzending helemaal, logboek per uitzending, `wrijving` als vangnet. Schrijf `briefing.md`.
-4. **Draaiboek** volgens SKILL.md ("De podcast"), met de vaste opening hierboven. Elke stemtekst vóór een fragment noemt het programma zoals het script het herkent: "Renze", "Nieuwsuur", "Sven op één" (Café Kockelmann valt onder Sven op 1), "Eva", "Pauw en De Wit", "Buitenhof", "WNL op Zondag". Controleer van/tot letterlijk tegen het transcript.
-5. **Op de Mac** (`device_bash`, altijd `TALKSHOW_MAP=$HOME/mnt/GisterenGehoord`), in de dagmap `$HOME/mnt/GisterenGehoord/JJJJ-MM-DD/`:
-   - `python3 -I ../skill/scripts/haal_uitzendingen.py draaiboek.json` — herhalen tot `KLAAR` (Nieuwsuur is een mp4 van ~270 MB).
-   - `python3 -I ../skill/scripts/maak_podcast.py controleer draaiboek.json` — tot er geen `LET OP` meer staat.
-   - `timeout 170 python3 -I ../skill/scripts/maak_podcast.py maak draaiboek.json -o podcast.mp3` — bij een timeout gewoon opnieuw: ingesproken teksten en uitzendingen worden hergebruikt.
-   - Let op: een device_bash-stap duurt max ~3 min en achtergrondprocessen overleven de stap niet. Verwijderen (`rm`) mag niet in de Mac-map.
-6. **Publiceren.** Stage `podcast.mp3`, dan vanuit main:
-   `python3 tools/bouw_feed.py --site ../site --datum <dag> --mp3 <pad> --titel "OchtendUpdate: ..." --notities archief/<dag>/briefing.md && tools/publiceer.sh ../site`
-7. **Archiveren.** `briefing.md`, `draaiboek.json`, `podcast-bronnen.md` naar `archief/<dag>/`, commit en push naar main.
-8. **Melden** aan Jan: één regel per moment uit "Dit moet je gezien hebben", plus de lengte, en eventuele `LET OP`-meldingen over RENZE-fragmenten (wisselende reclame).
+De podcast wordt gemonteerd door de GitHub Action `.github/workflows/maak-aflevering.yml`. Die start vanzelf
+zodra er een nieuw `archief/<dag>/draaiboek.json` op main staat, spreekt in met Azure (secret
+`AZURE_SPEECH_KEY`), monteert, zet de aflevering op gh-pages en bewaart `podcast-bronnen.md` in het archief.
+De dagelijkse taak hoeft dus alleen de briefing en het draaiboek te maken:
+
+1. **Ophalen.** Zorg dat de repo JanGiesen/OchtendUpdate in de sessie zit (add_repo, push) en clone main.
+2. **Briefing** volgens `skill/SKILL.md` (stappen 1–4), met `config/voorkeuren.json` als voorkeuren:
+   `python3 -I skill/scripts/gisteren.py gisteren`. Op maandag is "gisteren" zondag. Lees elke uitzending
+   helemaal, logboek per uitzending, `wrijving` als vangnet. Is er gisteren niets uitgezonden, stop dan en meld dat.
+3. **Draaiboek** volgens SKILL.md ("De podcast"), met de vaste opening hierboven. Elke stemtekst vóór een
+   fragment noemt het programma zoals het script het herkent: "Renze", "Nieuwsuur", "Sven op één" (Café
+   Kockelmann valt onder Sven op 1), "Eva", "Pauw en De Wit", "Buitenhof", "WNL op Zondag".
+4. **Controleren** (kost niets, kan in de cloud):
+   `TALKSHOW_MAP=config python3 -I skill/scripts/maak_podcast.py controleer archief/<dag>/draaiboek.json`
+   tot er geen `LET OP` en geen fout meer staat.
+5. **Pushen.** Commit `archief/<dag>/briefing.md` en `archief/<dag>/draaiboek.json` naar main en push. De Action
+   doet de rest (±5–10 min). `<dag>` is de dag waar de aflevering over gaat (JJJJ-MM-DD).
+6. **Melden** aan Jan (pushmelding): één regel per moment uit "Dit moet je gezien hebben", en dat de
+   aflevering zo in Overcast staat.
+
+Opnieuw maken van een dag: Actions → "Maak aflevering" → Run workflow → datum.
+Monteert de Action niet (bijv. Azure weigert), dan kan het ook op Jan's Mac: zie "Noodroute".
+
+## Noodroute: monteren op de Mac
+
+Alleen als de Action niet werkt. Op de Mac staat een kopie van skill en sleutels in
+`/Users/jangiesen/Vibecoding/GisterenGehoord/` (in device_bash: `$HOME/mnt/GisterenGehoord`). Werk eerst
+`skill/scripts/*.py`, `tools/haal_uitzendingen.py`, `config/voorkeuren.json` en `config/bedje.mp3` daar bij.
+Dan, in de dagmap, met `TALKSHOW_MAP=$HOME/mnt/GisterenGehoord`: `haal_uitzendingen.py draaiboek.json` (herhalen
+tot KLAAR), `maak_podcast.py controleer`, `timeout 170 maak_podcast.py maak draaiboek.json -o podcast.mp3`
+(bij timeout opnieuw). Een device_bash-stap duurt max ~3 min, achtergrondprocessen overleven de stap niet en
+`rm` mag niet in die map. Daarna `tools/bouw_feed.py --site <gh-pages-checkout> ...` en `tools/publiceer.sh`.
 
 ## Aanpassingen aan de skill t.o.v. het origineel
 
 - `maak_podcast.py`: stemdienst **azure** erbij (`--dienst azure`, sleutel via `sleutel --dienst azure`, regio uit `azure_regio` in de voorkeuren of `AZURE_SPEECH_REGION`).
 - `maak_podcast.py`: opgehaalde uitzendingen worden 3 dagen bewaard in `$TALKSHOW_MAP/uitzendingen/`.
 - `tools/haal_uitzendingen.py`: haalt uitzendingen in stukken op (hervat, behalve bij uitgevers met wisselende reclame).
+- `.github/workflows/maak-aflevering.yml`: monteert en publiceert in GitHub Actions.
