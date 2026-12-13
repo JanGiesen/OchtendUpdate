@@ -86,7 +86,7 @@ Monteert de Action niet (bijv. Azure weigert), dan kan het ook op Jan's Mac: zie
 
 ## Noodroute: monteren op de Mac
 
-Alleen als de Action niet werkt. Op de Mac staat een kopie van skill en sleutels in
+Alleen als de Action niet werkt. Jan mocht de werkmap op zijn Mac weggooien; bestaat hij niet meer, vraag dan toegang tot een nieuwe map, zet daar `skill/`, `config/voorkeuren.json` en `config/bedje.mp3` neer en laat Jan in zijn eigen Terminal `TALKSHOW_MAP=<map> python3 <map>/skill/scripts/maak_podcast.py sleutel --dienst azure` draaien (Key 1 uit de Azure-portal, resource Gehoord-gisteren). Op de Mac stond een kopie van skill en sleutels in
 `/Users/jangiesen/Vibecoding/GisterenGehoord/` (in device_bash: `$HOME/mnt/GisterenGehoord`). Werk eerst
 `skill/scripts/*.py`, `tools/haal_uitzendingen.py`, `config/voorkeuren.json` en `config/bedje.mp3` daar bij.
 Dan, in de dagmap, met `TALKSHOW_MAP=$HOME/mnt/GisterenGehoord`: `haal_uitzendingen.py draaiboek.json` (herhalen
