@@ -1,0 +1,49 @@
+name: Check update Gisteren gehoord
+
+# Kijkt elke week of Jeroen Wollaars zijn skill heeft bijgewerkt. Zo ja, dan komt er een issue met de
+# veranderde bestanden. Er wordt niets automatisch overgenomen: onze kopie in skill/ heeft eigen aanpassingen.
+
+on:
+  schedule:
+    - cron: "17 8 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vergelijk met Jeroens repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          UP=$(jq -r .repo config/upstream.json)
+          ONS=$(jq -r .commit config/upstream.json)
+          NIEUW=$(git ls-remote "https://github.com/$UP" HEAD | cut -f1)
+          echo "onze versie: $ONS  -  nu bij Jeroen: $NIEUW"
+          [ -n "$NIEUW" ] || { echo "kon de repo niet lezen"; exit 1; }
+          [ "$NIEUW" != "$ONS" ] || { echo "geen update"; exit 0; }
+          KORT=${NIEUW:0:7}
+          if gh issue list --state open --search "Update Gisteren gehoord $KORT in:title" --json number --jq '.[0].number' | grep -q .; then
+            echo "issue bestaat al"; exit 0
+          fi
+          gh api "repos/$UP/compare/$ONS...$NIEUW" > /tmp/vergelijk.json
+          {
+            echo "Jeroen Wollaars heeft zijn skill bijgewerkt."
+            echo
+            echo "**Nieuwe commits:**"
+            jq -r '.commits[] | "- " + (.commit.author.date[0:10]) + " " + (.commit.message | split("\n")[0])' /tmp/vergelijk.json
+            echo
+            echo "**Veranderde bestanden:**"
+            jq -r '.files[] | "- `" + .filename + "` (+" + (.additions|tostring) + " / -" + (.deletions|tostring) + ")"' /tmp/vergelijk.json
+            echo
+            echo "Vergelijking: https://github.com/$UP/compare/$ONS...$NIEUW"
+            echo
+            echo "Overnemen: vraag Claude \"neem de update van Gisteren gehoord over\" (zie CLAUDE.md, 'Update van Jeroen overnemen')."
+          } > /tmp/issue.md
+          gh issue create --title "Update Gisteren gehoord $KORT" --body-file /tmp/issue.md

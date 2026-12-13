@@ -94,6 +94,19 @@ tot KLAAR), `maak_podcast.py controleer`, `timeout 170 maak_podcast.py maak draa
 (bij timeout opnieuw). Een device_bash-stap duurt max ~3 min, achtergrondprocessen overleven de stap niet en
 `rm` mag niet in die map. Daarna `tools/bouw_feed.py --site <gh-pages-checkout> ...` en `tools/publiceer.sh`.
 
+## Update van Jeroen overnemen
+
+`skill/` is een kopie van https://github.com/jeroenwollaars/gisteren-gehoord, op de versie in
+`config/upstream.json`. De Action "Check update Gisteren gehoord" kijkt elke maandag of er een nieuwe versie is en
+maakt dan een issue. Overnemen (alleen als Jan erom vraagt):
+
+1. Clone Jeroens repo en bekijk `git diff <commit uit upstream.json>..HEAD`.
+2. Neem de wijzigingen over in `skill/`. `SKILL.md`, `README.md`, `LICENSE`, `references/` en `scripts/gisteren.py`
+   zijn bij ons ongewijzigd en kunnen zo mee. In `scripts/maak_podcast.py` zitten onze aanpassingen (zie hieronder):
+   voeg zijn wijzigingen samen en houd die van ons heel. Raakt een wijziging `controleer`/`maak` of de voorkeuren,
+   test dan met `controleer` op een bestaand draaiboek in `archief/`.
+3. Zet de nieuwe commit en datum in `config/upstream.json`, commit, push, en sluit het issue met een korte uitleg.
+
 ## Aanpassingen aan de skill t.o.v. het origineel
 
 - `maak_podcast.py`: stemdienst **azure** erbij (`--dienst azure`, sleutel via `sleutel --dienst azure`, regio uit `azure_regio` in de voorkeuren of `AZURE_SPEECH_REGION`).
@@ -101,4 +114,5 @@ tot KLAAR), `maak_podcast.py controleer`, `timeout 170 maak_podcast.py maak draa
 - `tools/haal_uitzendingen.py`: haalt uitzendingen in stukken op (hervat, behalve bij uitgevers met wisselende reclame).
 - `.github/workflows/maak-aflevering.yml`: monteert en publiceert in GitHub Actions.
 - `tools/weer.py`: vult `{weer}` in het draaiboek met het weer in Huissen (Open-Meteo); mislukt het, dan valt de zin weg.
+- `.github/workflows/check-update.yml`: wekelijkse check op een nieuwe versie van Jeroens skill (maakt een issue).
 - `tools/bouw_feed.py`: cover-adres krijgt een versie (`?v=`), zodat podcast-apps een nieuwe cover ophalen.
