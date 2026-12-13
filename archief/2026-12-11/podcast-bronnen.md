@@ -1,4 +1,4 @@
-# Bronnen bij OchtendUpdate: vrijdag 11 december
+# Bronnen bij Zaterdag 12 December (#0)
 
 Elk fragment in de podcast, met de plek in de podcast, de uitzending en een link naar het moment in het oorspronkelijke geluid. De fragmenten zijn van de genoemde omroepen.
 
