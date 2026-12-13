@@ -38,27 +38,47 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 - Stem: **Azure, `nl-NL-MaartenNeural`**, regio `swedencentral` (gratis F0, 500k tekens/maand; een aflevering ≈ 1.700). Alleen standaard neurale stemmen vallen onder F0, niet de MAI-/HD-stemmen.
 - ElevenLabs (gratis plan) werkt niet voor de podcast: bibliotheekstemmen en muziek mogen daar niet via de API.
 
-## Dagelijkse run (in de cloud, Mac hoeft niet aan)
+## Dagelijkse run (in de cloud, in twee delen; Mac hoeft niet aan)
 
 De podcast wordt gemonteerd door de GitHub Action `.github/workflows/maak-aflevering.yml`. Die start vanzelf
 zodra er een nieuw `archief/<dag>/draaiboek.json` op main staat, spreekt in met Azure (secret
 `AZURE_SPEECH_KEY`), monteert, zet de aflevering op gh-pages en bewaart `podcast-bronnen.md` in het archief.
-De dagelijkse taak hoeft dus alleen de briefing en het draaiboek te maken:
+`<dag>` is altijd de dag van de uitzendingen (gisteren), JJJJ-MM-DD. Een `draaiboek-concept.json` start de Action niet.
+
+### Deel 1 — vroeg (± 5 uur): briefing en concept-draaiboek
 
 1. **Ophalen.** Zorg dat de repo JanGiesen/OchtendUpdate in de sessie zit (add_repo, push) en clone main.
 2. **Briefing** volgens `skill/SKILL.md` (stappen 1–4), met `config/voorkeuren.json` als voorkeuren:
-   `python3 -I skill/scripts/gisteren.py gisteren --programmas <de slugs uit config/voorkeuren.json, met komma's>` (zonder die optie doen Bureau Buitenland en Boekestijn en De Wijk niet mee). Op maandag is "gisteren" zondag. Lees elke uitzending
-   helemaal, logboek per uitzending, `wrijving` als vangnet. Is er gisteren niets uitgezonden, stop dan en meld dat.
-3. **Draaiboek** volgens SKILL.md ("De podcast") en de opbouw hierboven, inclusief het vandaag-blok uit de Wekdienst. Elke stemtekst vóór een
-   fragment noemt het programma zoals het script het herkent: "Renze", "Nieuwsuur", "Sven op één" (Café
-   Kockelmann valt onder Sven op 1), "Eva", "Pauw en De Wit", "Buitenhof", "WNL op Zondag", "Bureau Buitenland",
-   "Boekestijn en De Wijk".
-4. **Controleren** (kost niets, kan in de cloud):
-   `TALKSHOW_MAP=config python3 -I skill/scripts/maak_podcast.py controleer archief/<dag>/draaiboek.json`
+   `python3 -I skill/scripts/gisteren.py gisteren --programmas <de slugs uit config/voorkeuren.json, met komma's>`.
+   Op maandag is "gisteren" zondag. Lees elke uitzending helemaal, logboek per uitzending, `wrijving` als vangnet.
+   Is er gisteren niets uitgezonden, stop dan (geen aflevering) en schrijf dat in `archief/<dag>/status.md`.
+   Ontbreekt een programma dat je wel verwacht (late uitzendingen worden soms pas later uitgeschreven), noteer dat
+   in `archief/<dag>/status.md` onder "Ontbrak om 5 uur: <slugs>".
+3. **Concept-draaiboek** volgens SKILL.md ("De podcast") en de opbouw hierboven, **zonder** het vandaag-blok:
+   eindig met de momenten; zet geen slotzin. Elke stemtekst vóór een fragment noemt het programma zoals het
+   script het herkent: "Renze", "Nieuwsuur", "Sven op één" (Café Kockelmann valt onder Sven op 1), "Eva",
+   "Pauw en De Wit", "Buitenhof", "WNL op Zondag", "Bureau Buitenland", "Boekestijn en De Wijk".
+4. **Controleren** (kost niets):
+   `TALKSHOW_MAP=config python3 -I skill/scripts/maak_podcast.py controleer archief/<dag>/draaiboek-concept.json`
    tot er geen `LET OP` en geen fout meer staat.
-5. **Pushen.** Commit `archief/<dag>/briefing.md` en `archief/<dag>/draaiboek.json` naar main en push. De Action
-   doet de rest (±5–10 min). `<dag>` is de dag waar de aflevering over gaat (JJJJ-MM-DD).
-6. **Melden** aan Jan (pushmelding): één regel per moment uit "Dit moet je gezien hebben", en dat de
+5. **Pushen**: `archief/<dag>/briefing.md`, `archief/<dag>/draaiboek-concept.json` (en eventueel `status.md`)
+   naar main. Geen pushmelding.
+
+### Deel 2 — rond 7 uur: Wekdienst erbij en afmaken
+
+1. **Ophalen** zoals in deel 1. Zoek `archief/<dag>/draaiboek-concept.json`. Ontbreekt het (deel 1 mislukt), doe
+   dan eerst deel 1 helemaal en ga daarna verder.
+2. **Nagekomen uitzendingen.** Staat er in `status.md` "Ontbrak om 5 uur", draai `gisteren.py gisteren` opnieuw.
+   Is een ontbrekend programma er nu wel, lees alleen dat (helemaal, met `wrijving`), vul de briefing aan en zet
+   de beste momenten op een passende plek in het draaiboek.
+3. **Wekdienst.** Haal de NOS Wekdienst van vandaag op (WebFetch/WebSearch, kop "Wekdienst <d>/<m>: …", nos.nl)
+   en vat het blok "Wat kun je vandaag verwachten?" samen **in eigen woorden**, zonder sport, als één of twee
+   stemteksten aan het eind: "En dan vandaag. …", met de NOS als bron. Staat de Wekdienst er nog niet, laat het
+   blok weg en meld dat. Zet het blok ook onderaan de briefing onder "## Vandaag".
+4. **Afmaken**: één slotzin, titel `<Weekdag> <d> <Maand> (#<n>)` (zie Vaste keuzes), opslaan als
+   `archief/<dag>/draaiboek.json`, `controleer` draaien tot schoon, briefing en draaiboek committen en pushen.
+   De Action maakt de aflevering (±5–10 min).
+5. **Melden** aan Jan (pushmelding): één regel per moment uit "Dit moet je gezien hebben", en dat de
    aflevering zo in Overcast staat.
 
 Opnieuw maken van een dag: Actions → "Maak aflevering" → Run workflow → datum.
