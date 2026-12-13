@@ -25,6 +25,15 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 - Naam: **OchtendUpdate**. Afleveringtitel: `OchtendUpdate: <weekdag> <d> <maand>` (bijv. "OchtendUpdate: vrijdag 11 december").
 - De eerste stemtekst begint altijd met **"Goedemorgen Jan! Dit is de OchtendUpdate, over <weekdag> <dag> <maand>."** gevolgd door een voorproefje.
 - Inhoud: de belangrijkste momenten; extra aandacht voor **tv en media, tech en AI**; **geen sport** (een moment dat iedereen gezien heeft mag wel).
+- Lengte: richtlengte 10–12 minuten; **mag tot 15** als er genoeg sterke fragmenten zijn (meer fragmenten, niet meer praatjes).
+
+## Opbouw van een aflevering
+
+1. Opening: "Goedemorgen Jan! Dit is de OchtendUpdate, over <weekdag> <dag> <maand>." + voorproefje van het sterkste moment.
+2. Jan's onderwerpen, grootste eerst, elk met 2–3 fragmenten van verschillende programma's tegenover elkaar.
+3. Overige momenten, kort ingeleid, het lichtste/leukste het laatst.
+4. **Vandaag**: het blok "Wat kun je vandaag verwachten?" uit de **NOS Wekdienst van vandaag** (nos.nl, kop "Wekdienst <d>/<m>: …", verschijnt rond 6 uur). Haal het op met WebFetch, vat elk punt samen **in eigen woorden** (niet letterlijk overnemen), laat sport weg, en zet het als één of twee stemteksten aan het eind: "En dan vandaag. …". Geen fragmenten in dit blok. Staat de Wekdienst er nog niet, laat het blok dan weg en meld dat.
+5. Eén slotzin (de bronzin zet het script er zelf vóór). Noem de NOS als bron van het vandaag-blok in de slotzin of in dat blok.
 - Stem: **Azure, `nl-NL-MaartenNeural`**, regio `swedencentral` (gratis F0, 500k tekens/maand; een aflevering ≈ 1.700). Alleen standaard neurale stemmen vallen onder F0, niet de MAI-/HD-stemmen.
 - ElevenLabs (gratis plan) werkt niet voor de podcast: bibliotheekstemmen en muziek mogen daar niet via de API.
 
@@ -39,7 +48,7 @@ De dagelijkse taak hoeft dus alleen de briefing en het draaiboek te maken:
 2. **Briefing** volgens `skill/SKILL.md` (stappen 1–4), met `config/voorkeuren.json` als voorkeuren:
    `python3 -I skill/scripts/gisteren.py gisteren`. Op maandag is "gisteren" zondag. Lees elke uitzending
    helemaal, logboek per uitzending, `wrijving` als vangnet. Is er gisteren niets uitgezonden, stop dan en meld dat.
-3. **Draaiboek** volgens SKILL.md ("De podcast"), met de vaste opening hierboven. Elke stemtekst vóór een
+3. **Draaiboek** volgens SKILL.md ("De podcast") en de opbouw hierboven, inclusief het vandaag-blok uit de Wekdienst. Elke stemtekst vóór een
    fragment noemt het programma zoals het script het herkent: "Renze", "Nieuwsuur", "Sven op één" (Café
    Kockelmann valt onder Sven op 1), "Eva", "Pauw en De Wit", "Buitenhof", "WNL op Zondag".
 4. **Controleren** (kost niets, kan in de cloud):

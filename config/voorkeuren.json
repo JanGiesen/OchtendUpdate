@@ -18,11 +18,12 @@
   ],
   "podcast": "vragen",
   "dienst": "azure",
-  "minuten": 10,
+  "minuten": 12,
   "stem": "nl-NL-MaartenNeural",
   "stem_naam": "Maarten (Azure)",
   "azure_regio": "swedencentral",
   "podcastnaam": "OchtendUpdate",
   "begroeting": "Goedemorgen Jan!",
-  "opmerking": "Elke aflevering heet 'OchtendUpdate: <dag>' en de eerste tekst van de stem begint met de begroeting."
+  "opmerking": "Elke aflevering heet 'OchtendUpdate: <dag>' en de eerste tekst van de stem begint met de begroeting. Richtlengte 10-12 minuten; mag tot 15 als er genoeg sterke fragmenten zijn. Sluit af met het blok 'Wat kun je vandaag verwachten?' uit de NOS Wekdienst van vandaag (in eigen woorden, zonder sport).",
+  "max_minuten": 15
 }
