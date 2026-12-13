@@ -54,7 +54,7 @@ def zinnen(d: dict) -> str:
     lo, hi = dag["temperature_2m_min"][0], dag["temperature_2m_max"][0]
     temp = (f"rond de {getal(hi)} graden" if round(hi) - round(lo) <= 1
             else f"{getal(lo)} tot {getal(hi)} graden")
-    eerste = f"Het weer in Huissen: vandaag {temp}, {omschrijving(dag['weather_code'][0])}."
+    eerste = f"Vandaag wordt het {temp}, {omschrijving(dag['weather_code'][0])}."
     kans = [p or 0 for p in uur["precipitation_probability"]]
     mm = [p or 0 for p in uur["precipitation"]]
     delen = {"ochtend": range(7, 12), "middag": range(12, 18), "avond": range(18, 24)}
