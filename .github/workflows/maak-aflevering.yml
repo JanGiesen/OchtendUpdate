@@ -54,6 +54,9 @@ jobs:
           echo "dag=$DAG" >> "$GITHUB_OUTPUT"
           echo "titel=$(python3 -c "import json;print(json.load(open('archief/$DAG/draaiboek.json'))['titel'])")" >> "$GITHUB_OUTPUT"
 
+      - name: Weer in Huissen
+        run: python3 tools/weer.py "archief/${{ steps.dag.outputs.dag }}/draaiboek.json"
+
       - name: Controleer draaiboek
         env:
           TALKSHOW_MAP: ${{ github.workspace }}/config

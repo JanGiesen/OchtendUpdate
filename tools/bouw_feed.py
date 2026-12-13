@@ -11,6 +11,7 @@ tools/publiceer.sh de site-map als één verse commit op gh-pages, zodat de repo
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -26,7 +27,7 @@ BASIS = "https://jangiesen.github.io/OchtendUpdate"
 NAAM = "OchtendUpdate"
 OMSCHRIJVING = ("Elke ochtend de belangrijkste momenten uit de talkshows en Nieuwsuur van gisteren, met extra "
                 "aandacht voor tv, media, tech en AI. Persoonlijke podcast, alleen voor eigen gebruik; de "
-                "fragmenten zijn van de genoemde omroepen.")
+                "fragmenten zijn van de genoemde omroepen. Weer: Open-Meteo.com.")
 BEWAAR = 7
 
 
@@ -114,6 +115,8 @@ def main() -> None:
       <itunes:duration>{d // 3600:02}:{d // 60 % 60:02}:{d % 60:02}</itunes:duration>
       <description><![CDATA[{md_naar_html(x['notities']).replace(']]>', ']]&gt;')}]]></description>
     </item>""")
+    # Een nieuw adres zodra de cover verandert: podcast-apps bewaren covers lang op hun oude adres.
+    cover = f"{BASIS}/cover.jpg?v={hashlib.sha1((HIER / 'cover.jpg').read_bytes()).hexdigest()[:8]}"
     feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -125,8 +128,8 @@ def main() -> None:
     <itunes:author>Jan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
-    <itunes:image href="{BASIS}/cover.jpg" />
-    <image><url>{BASIS}/cover.jpg</url><title>{NAAM}</title><link>{BASIS}/</link></image>
+    <itunes:image href="{cover}" />
+    <image><url>{html.escape(cover)}</url><title>{NAAM}</title><link>{BASIS}/</link></image>
 {chr(10).join(items)}
   </channel>
 </rss>

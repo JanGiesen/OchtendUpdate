@@ -23,20 +23,20 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 ## Vaste keuzes van Jan
 
 - Naam van de podcast: **OchtendUpdate**. Titel van een aflevering (het veld `titel` in het draaiboek): **`<Weekdag> <d> <Maand> (#<n>)`**, met hoofdletters, waarbij de datum de dag is waarop Jan luistert, dus de dag ná de uitzendingen (de dag waarop de aflevering verschijnt). Voorbeeld: de aflevering over de uitzendingen van zondag 13 december heet "Maandag 14 December (#1)". `<n>` = het aantal bestaande mappen in `archief/` met een `draaiboek.json` vóór deze (de proef is #0, de eerste echte aflevering, maandag 14 december, is #1). De mapnaam in `archief/` blijft de dag van de uitzendingen.
-- De eerste stemtekst begint altijd met **"Goedemorgen Jan! Dit is de OchtendUpdate, over <weekdag> <dag> <maand>."** gevolgd door een voorproefje.
+- De eerste stemtekst begint altijd met **"Goedemorgen Jan! Dit is de OchtendUpdate, over <weekdag> <dag> <maand>. {weer}"** gevolgd door een voorproefje. `{weer}` letterlijk zo laten staan: de Action vult daar het weer in Huissen van die dag in (temperatuur en of het gaat regenen, via Open-Meteo, `tools/weer.py`).
 - Programma's: de zes talkshows, Nieuwsuur, **Bureau Buitenland** en **Boekestijn en De Wijk** (zie `programmas` in de voorkeuren; geef ze mee met `--programmas`). Met het Oog op Morgen zit niet in de bron en doet niet mee.
 - Inhoud: de belangrijkste momenten; extra aandacht voor **tv en media, tech en AI**; **geen sport** (een moment dat iedereen gezien heeft mag wel).
+- Stem: **Azure, `nl-NL-MaartenNeural`**, regio `swedencentral` (gratis F0, 500k tekens/maand; een aflevering ≈ 1.700). Alleen standaard neurale stemmen vallen onder F0, niet de MAI-/HD-stemmen.
+- ElevenLabs (gratis plan) werkt niet voor de podcast: bibliotheekstemmen en muziek mogen daar niet via de API.
 - Lengte: richtlengte 10–12 minuten; **mag tot 15** als er genoeg sterke fragmenten zijn (meer fragmenten, niet meer praatjes).
 
 ## Opbouw van een aflevering
 
-1. Opening: "Goedemorgen Jan! Dit is de OchtendUpdate, over <weekdag> <dag> <maand>." + voorproefje van het sterkste moment.
+1. Opening: "Goedemorgen Jan! Dit is de OchtendUpdate, over <weekdag> <dag> <maand>. {weer}" + voorproefje van het sterkste moment.
 2. Jan's onderwerpen, grootste eerst, elk met 2–3 fragmenten van verschillende programma's tegenover elkaar.
 3. Overige momenten, kort ingeleid, het lichtste/leukste het laatst.
 4. **Vandaag**: het blok "Wat kun je vandaag verwachten?" uit de **NOS Wekdienst van vandaag** (nos.nl, kop "Wekdienst <d>/<m>: …", verschijnt rond 6 uur). Haal het op met WebFetch, vat elk punt samen **in eigen woorden** (niet letterlijk overnemen), laat sport weg, en zet het als één of twee stemteksten aan het eind: "En dan vandaag. …". Geen fragmenten in dit blok. Staat de Wekdienst er nog niet, laat het blok dan weg en meld dat.
 5. Eén slotzin (de bronzin zet het script er zelf vóór). Noem de NOS als bron van het vandaag-blok in de slotzin of in dat blok.
-- Stem: **Azure, `nl-NL-MaartenNeural`**, regio `swedencentral` (gratis F0, 500k tekens/maand; een aflevering ≈ 1.700). Alleen standaard neurale stemmen vallen onder F0, niet de MAI-/HD-stemmen.
-- ElevenLabs (gratis plan) werkt niet voor de podcast: bibliotheekstemmen en muziek mogen daar niet via de API.
 
 ## Dagelijkse run (in de cloud, in twee delen; Mac hoeft niet aan)
 
@@ -100,3 +100,5 @@ tot KLAAR), `maak_podcast.py controleer`, `timeout 170 maak_podcast.py maak draa
 - `maak_podcast.py`: opgehaalde uitzendingen worden 3 dagen bewaard in `$TALKSHOW_MAP/uitzendingen/`.
 - `tools/haal_uitzendingen.py`: haalt uitzendingen in stukken op (hervat, behalve bij uitgevers met wisselende reclame).
 - `.github/workflows/maak-aflevering.yml`: monteert en publiceert in GitHub Actions.
+- `tools/weer.py`: vult `{weer}` in het draaiboek met het weer in Huissen (Open-Meteo); mislukt het, dan valt de zin weg.
+- `tools/bouw_feed.py`: cover-adres krijgt een versie (`?v=`), zodat podcast-apps een nieuwe cover ophalen.
