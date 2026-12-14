@@ -26,6 +26,6 @@
   "azure_regio": "swedencentral",
   "podcastnaam": "OchtendUpdate",
   "begroeting": "Goedemorgen Jan!",
-  "opmerking": "Titel van een aflevering: '<Weekdag> <d> <Maand> (#<nummer>)' met de dag waarop Jan luistert (de dag na de uitzendingen), bijv. 'Maandag 14 December (#1)'. De eerste stemtekst begint met de begroeting. Richtlengte 10-12 minuten; mag tot 15 als er genoeg sterke fragmenten zijn. Sluit af met het blok 'Wat kun je vandaag verwachten?' uit de NOS Wekdienst van vandaag (in eigen woorden, zonder sport).",
+  "opmerking": "Opening: 'Goedemorgen Jan! Dit is je OchtendUpdate van <weekdag> <d> <maand van vandaag>. {weer}' + teasers; daarna {\"geluid\": \"leader\"}. Titel: '<Weekdag> <d> <Maand> (#<nummer>)' met de dag van luisteren. Richtlengte 10-12 minuten, mag tot 15. Aan het eind het blok uit de NOS Wekdienst (eigen woorden, zonder sport) en dan letterlijk: 'Zo! Nu ben je helemaal bijgepraat en kan je geïnformeerd aan je dag gaan beginnen. Tot morgen!'",
   "max_minuten": 15
 }

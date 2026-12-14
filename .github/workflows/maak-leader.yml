@@ -1,0 +1,65 @@
+name: Maak leader
+
+# Laat ElevenLabs een paar korte leaders (intro-jingles) maken in de stijl van het bedje en zet ze in
+# config/leader-kandidaten/. Kies er daarna één en kopieer die naar config/leader.mp3.
+# Nodig: secret ELEVENLABS_API_KEY (met toegang tot Sound Effects).
+
+on:
+  workflow_dispatch:
+    inputs:
+      sfeer:
+        description: "Omschrijving (Engels werkt het best); leeg = stijl van het bedje"
+        required: false
+      seconden:
+        description: "Lengte in seconden"
+        required: false
+        default: "5"
+      aantal:
+        description: "Hoeveel varianten"
+        required: false
+        default: "3"
+
+permissions:
+  contents: write
+
+jobs:
+  maak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leaders maken
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SFEER: ${{ github.event.inputs.sfeer }}
+          SECONDEN: ${{ github.event.inputs.seconden }}
+          AANTAL: ${{ github.event.inputs.aantal }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          from pathlib import Path
+          sfeer = os.environ.get("SFEER") or (
+              "Short intro sting for a modern Dutch morning news podcast. Soft pulsing synth bass, light brushed "
+              "percussion, warm pads, around 105 bpm, understated and forward-moving, builds briefly and ends on a "
+              "clean, confident final hit. Instrumental, no vocals.")
+          sec = float(os.environ.get("SECONDEN") or 5)
+          n = int(os.environ.get("AANTAL") or 3)
+          uit = Path("config/leader-kandidaten"); uit.mkdir(parents=True, exist_ok=True)
+          start = len(list(uit.glob("leader-*.mp3")))
+          for i in range(start + 1, start + n + 1):
+              req = urllib.request.Request("https://api.elevenlabs.io/v1/sound-generation",
+                  headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"},
+                  data=json.dumps({"text": sfeer, "duration_seconds": sec, "prompt_influence": 0.6,
+                                   "model_id": "eleven_text_to_sound_v2"}).encode())
+              try:
+                  with urllib.request.urlopen(req, timeout=300) as r:
+                      (uit / f"leader-{i}.mp3").write_bytes(r.read())
+                  print(f"leader-{i}.mp3 gemaakt")
+              except urllib.error.HTTPError as e:
+                  raise SystemExit(f"ElevenLabs weigerde ({e.code}): {e.read().decode(errors='replace')[:300]}")
+          (uit / f"leader-{start + 1}-tot-{start + n}.txt").write_text(f"{sec:g} s, sfeer: {sfeer}\n")
+          PY
+      - name: Bewaren
+        run: |
+          git add config/leader-kandidaten
+          git -c user.name="OchtendUpdate" -c user.email="ochtendupdate@users.noreply.github.com" commit -q -m "Leader-kandidaten"
+          git pull -q --rebase origin main && git push -q origin HEAD:main

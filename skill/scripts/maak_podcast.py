@@ -567,8 +567,18 @@ def opgezocht(d: dict) -> list[dict]:
                 afl[eid] = api("transcript", id=eid) or stop(f"deel {nr}: aflevering {eid} bestaat niet.")
             start, einde, tekst = zoek_fragment(afl[eid], f, nr)
             uit.append({"soort": "fragment", "aflevering": afl[eid], "start": start, "einde": einde, "tekst": tekst})
+        elif "geluid" in deel:
+            # Een vast geluid, zoals de leader na de opening: een naam in de instellingenmap (leader -> leader.mp3)
+            # of een pad.
+            naam = str(deel["geluid"]).strip()
+            pad = Path(naam).expanduser()
+            if not pad.is_absolute():
+                pad = MAP / (naam if pad.suffix else f"{naam}.mp3")
+            if not pad.exists():
+                stop(f"deel {nr}: geluid {pad} bestaat niet.")
+            uit.append({"soort": "geluid", "pad": pad, "tekst": pad.name})
         else:
-            stop(f"deel {nr}: een deel is {{\"stem\": \"…\"}} of {{\"fragment\": {{…}}}}.")
+            stop(f"deel {nr}: een deel is {{\"stem\": \"…\"}}, {{\"fragment\": {{…}}}} of {{\"geluid\": \"leader\"}}.")
     return uit
 
 
@@ -579,10 +589,13 @@ def overzicht(delen: list[dict]) -> None:
     for nr, x in enumerate(delen, 1):
         if x["soort"] == "stem":
             print(f"{nr:2}. stem      {x['tekst'][:90]}")
+        elif x["soort"] == "geluid":
+            print(f"{nr:2}. geluid    {x['tekst']} ({lengte(x['pad']):.0f}s)")
         else:
             a = x["aflevering"]
             print(f"{nr:2}. fragment  {a['podcast']} {int(x['start']) // 60}:{int(x['start']) % 60:02} "
                   f"({x['einde'] - x['start']:.0f}s)  {x['tekst'][:60]} … {x['tekst'][-40:]}")
+    fragmenten += sum(lengte(x["pad"]) for x in delen if x["soort"] == "geluid")
     print(f"\nGeschat: {(woorden_stem / 3.0 + fragmenten) / 60:.1f} minuten, waarvan {fragmenten:.0f}s fragmenten; "
           f"{tekens} tekens voor de stem.")
 
@@ -638,7 +651,7 @@ def met_aftiteling(d: dict, delen: list[dict]) -> list[dict]:
     if not zin or d.get("aftiteling") is False:
         return delen
     deel = {"soort": "stem", "tekst": zin, "aftiteling": True}
-    if delen[-1]["soort"] == "stem" and len(delen[-1]["tekst"]) < 80:
+    if delen[-1]["soort"] == "stem" and len(delen[-1]["tekst"]) < 200:
         return delen[:-1] + [{"soort": "stem", "tekst": f"{zin} {delen[-1]['tekst']}", "aftiteling": True}]
     return delen + [deel]
 
@@ -646,13 +659,17 @@ def met_aftiteling(d: dict, delen: list[dict]) -> list[dict]:
 def ongenoemd(delen: list[dict]) -> list[str]:
     """Fragmenten waarvan het programma niet valt in de tekst die eraan voorafgaat: de luisteraar weet dan
     niet waar hij naar luistert."""
-    uit, vorige = [], ""
+    uit, vorige, laatste = [], "", None
     plat = lambda t: re.sub(r"[^a-z0-9é ]", "", t.lower().replace("&", "en"))  # noqa: E731
     for nr, x in enumerate(delen, 1):
         if x["soort"] == "stem":
             vorige = plat(x["tekst"])
-        elif plat(gezegd(x["aflevering"]["podcast"])) not in vorige and plat(x["aflevering"]["podcast"]) not in vorige:
-            uit.append(f"deel {nr}: de tekst ervoor noemt het programma niet ({x['aflevering']['podcast']}).")
+        elif x["soort"] == "fragment":
+            programma = x["aflevering"]["podcast"]
+            # Komt het vorige fragment uit hetzelfde programma, dan weet de luisteraar al waar hij is.
+            if programma != laatste and plat(gezegd(programma)) not in vorige and plat(programma) not in vorige:
+                uit.append(f"deel {nr}: de tekst ervoor noemt het programma niet ({programma}).")
+            laatste = programma
     return uit
 
 
@@ -705,7 +722,7 @@ def cmd_maak(args) -> None:
         ffmpeg("-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.12" if bed else "0.35", str(stilte))
         # Eerst van alle fragmenten de verschuiving bepalen, dan pas knippen: een fragment dat niet op het
         # geluid te vinden is, leent de verschuiving van een ander fragment uit dezelfde aflevering.
-        fragmenten = [(nr, x) for nr, x in enumerate(delen, 1) if x["soort"] != "stem"]
+        fragmenten = [(nr, x) for nr, x in enumerate(delen, 1) if x["soort"] == "fragment"]
         schuiven = {}
         for (nr, x), (schuif, w) in zip(fragmenten, bron.verschuivingen([x for _, x in fragmenten])):
             schuiven[nr] = schuif
@@ -719,6 +736,9 @@ def cmd_maak(args) -> None:
                 spreek(x["tekst"], dienst, stem, args.proef, kaal_wav if bed else wav, werk, nr, tempo)
                 if bed:
                     bed.onder(kaal_wav, wav, eerste=nr == 1, laatste=nr == len(delen))
+            elif x["soort"] == "geluid":
+                print(f"  geluid {nr} ({x['tekst']}) …", file=sys.stderr)
+                ffmpeg("-i", str(x["pad"]), "-ac", "1", "-ar", "44100", "-af", "loudnorm=I=-17:TP=-1.5:LRA=11", str(wav))
             else:
                 bron.knip(x["aflevering"], x["start"], x["einde"], wav, schuiven[nr])
             stukken += [wav, stilte]

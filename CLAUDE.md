@@ -23,7 +23,9 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 ## Vaste keuzes van Jan
 
 - Naam van de podcast: **OchtendUpdate**. Titel van een aflevering (het veld `titel` in het draaiboek): **`<Weekdag> <d> <Maand> (#<n>)`**, met hoofdletters, waarbij de datum de dag is waarop Jan luistert, dus de dag ná de uitzendingen (de dag waarop de aflevering verschijnt). Voorbeeld: de aflevering over de uitzendingen van zondag 13 december heet "Maandag 14 December (#1)". `<n>` = het aantal bestaande mappen in `archief/` met een `draaiboek.json` vóór deze (de proef is #0, de eerste echte aflevering, maandag 14 december, is #1). De mapnaam in `archief/` blijft de dag van de uitzendingen.
-- De eerste stemtekst begint altijd met **"Goedemorgen Jan! Dit is de OchtendUpdate, over <weekdag> <dag> <maand>. {weer}"** gevolgd door een voorproefje. `{weer}` letterlijk zo laten staan: de Action vult daar het weer in Huissen van die dag in (temperatuur en of het gaat regenen, via Open-Meteo, `tools/weer.py`).
+- De eerste stemtekst begint altijd met **"Goedemorgen Jan! Dit is je OchtendUpdate van <weekdag> <dag> <maand>. {weer}"** gevolgd door een voorproefje (twee à drie korte teasers). De datum is de dag waarop Jan luistert (vandaag), níet de dag van de uitzendingen. Voorbeeld: "Goedemorgen Jan! Dit is je OchtendUpdate van maandag veertien december. {weer} De hoofdredacteur van de Volkskrant schuift aan nu Defensie zijn krant voor de rechter sleept, Groningen blijkt toch nog in beeld voor een kerncentrale, en Trump krijgt de telefoon niet op de luidspreker."
+- **Leader**: direct na de opening komt `{"geluid": "leader"}` (het bestand `config/leader.mp3`), daarna het eerste onderwerp. Bestaat `config/leader.mp3` nog niet, laat dit deel dan weg.
+- **Slotzin**, altijd letterlijk: **"Zo! Nu ben je helemaal bijgepraat en kan je geïnformeerd aan je dag gaan beginnen. Tot morgen!"** (het script zet de bronzin er zelf vlak voor). `{weer}` letterlijk zo laten staan: de Action vult daar het weer in Huissen van die dag in (temperatuur en of het gaat regenen, via Open-Meteo, `tools/weer.py`).
 - Programma's: de zes talkshows, Nieuwsuur, **Bureau Buitenland** en **Boekestijn en De Wijk** (zie `programmas` in de voorkeuren; geef ze mee met `--programmas`). Met het Oog op Morgen zit niet in de bron en doet niet mee.
 - Inhoud: de belangrijkste momenten; extra aandacht voor **tv en media, tech en AI**; **geen sport** (een moment dat iedereen gezien heeft mag wel).
 - Stem: **Azure, `nl-NL-MaartenNeural`**, regio `swedencentral` (gratis F0, 500k tekens/maand; een aflevering ≈ 1.700). Alleen standaard neurale stemmen vallen onder F0, niet de MAI-/HD-stemmen.
@@ -32,11 +34,12 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 
 ## Opbouw van een aflevering
 
-1. Opening: "Goedemorgen Jan! Dit is de OchtendUpdate, over <weekdag> <dag> <maand>. {weer}" + voorproefje van het sterkste moment.
+1. Opening: "Goedemorgen Jan! Dit is je OchtendUpdate van <weekdag> <dag> <maand van vandaag>. {weer}" + voorproefje.
+1b. Leader: `{"geluid": "leader"}`.
 2. Jan's onderwerpen, grootste eerst, elk met 2–3 fragmenten van verschillende programma's tegenover elkaar.
 3. Overige momenten, kort ingeleid, het lichtste/leukste het laatst.
 4. **Vandaag**: het blok "Wat kun je vandaag verwachten?" uit de **NOS Wekdienst van vandaag** (nos.nl, kop "Wekdienst <d>/<m>: …", verschijnt rond 6 uur). Haal het op met WebFetch, vat elk punt samen **in eigen woorden** (niet letterlijk overnemen), laat sport weg, en zet het als één of twee stemteksten aan het eind: "En dan vandaag. …". Geen fragmenten in dit blok. Staat de Wekdienst er nog niet, laat het blok dan weg en meld dat.
-5. Eén slotzin (de bronzin zet het script er zelf vóór). Noem de NOS als bron van het vandaag-blok in de slotzin of in dat blok.
+5. De vaste slotzin (zie Vaste keuzes). Noem de NOS als bron in het vandaag-blok zelf.
 
 ## Dagelijkse run (in de cloud, in twee delen; Mac hoeft niet aan)
 
@@ -56,7 +59,8 @@ zodra er een nieuw `archief/<dag>/draaiboek.json` op main staat, spreekt in met 
    in `archief/<dag>/status.md` onder "Ontbrak om 5 uur: <slugs>".
 3. **Concept-draaiboek** volgens SKILL.md ("De podcast") en de opbouw hierboven, **zonder** het vandaag-blok:
    eindig met de momenten; zet geen slotzin. Elke stemtekst vóór een fragment noemt het programma zoals het
-   script het herkent: "Renze", "Nieuwsuur", "Sven op één" (Café Kockelmann valt onder Sven op 1), "Eva",
+   script het herkent, behalve als het vorige fragment uit hetzelfde programma kwam (dan hoeft het niet; liever
+   iets als "Zelfde tafel." of meteen de spreker): "Renze", "Nieuwsuur", "Sven op één" (Café Kockelmann valt onder Sven op 1), "Eva",
    "Pauw en De Wit", "Buitenhof", "WNL op Zondag", "Bureau Buitenland", "Boekestijn en De Wijk".
 4. **Controleren** (kost niets):
    `TALKSHOW_MAP=config python3 -I skill/scripts/maak_podcast.py controleer archief/<dag>/draaiboek-concept.json`
@@ -75,7 +79,7 @@ zodra er een nieuw `archief/<dag>/draaiboek.json` op main staat, spreekt in met 
    en vat het blok "Wat kun je vandaag verwachten?" samen **in eigen woorden**, zonder sport, als één of twee
    stemteksten aan het eind: "En dan vandaag. …", met de NOS als bron. Staat de Wekdienst er nog niet, laat het
    blok weg en meld dat. Zet het blok ook onderaan de briefing onder "## Vandaag".
-4. **Afmaken**: één slotzin, titel `<Weekdag> <d> <Maand> (#<n>)` (zie Vaste keuzes), opslaan als
+4. **Afmaken**: de vaste slotzin, titel `<Weekdag> <d> <Maand> (#<n>)` (zie Vaste keuzes), opslaan als
    `archief/<dag>/draaiboek.json`, `controleer` draaien tot schoon, briefing en draaiboek committen en pushen.
    De Action maakt de aflevering (±5–10 min).
 5. **Melden** aan Jan (pushmelding): één regel per moment uit "Dit moet je gezien hebben", en dat de
@@ -115,4 +119,6 @@ maakt dan een issue. Overnemen (alleen als Jan erom vraagt):
 - `.github/workflows/maak-aflevering.yml`: monteert en publiceert in GitHub Actions.
 - `tools/weer.py`: vult `{weer}` in het draaiboek met het weer in Huissen (Open-Meteo); mislukt het, dan valt de zin weg.
 - `.github/workflows/check-update.yml`: wekelijkse check op een nieuwe versie van Jeroens skill (maakt een issue).
+- `maak_podcast.py`: draaiboekdeel `{"geluid": "leader"}` speelt `$TALKSHOW_MAP/leader.mp3` af; een tweede fragment uit hetzelfde programma hoeft het programma niet te noemen; de bronzin komt vóór een slotzin tot 200 tekens.
+- `.github/workflows/maak-leader.yml`: laat ElevenLabs leader-varianten maken (secret `ELEVENLABS_API_KEY`) in `config/leader-kandidaten/`.
 - `tools/bouw_feed.py`: cover-adres krijgt een versie (`?v=`), zodat podcast-apps een nieuwe cover ophalen.
