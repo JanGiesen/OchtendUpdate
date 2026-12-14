@@ -107,7 +107,14 @@ Buitenhof
 
 **Verder:** Ben van der Burg koos als eigen persoon van het jaar een sporter (sport, laten we weg). Eva en RENZE zenden op zondag niet uit, Bureau Buitenland en Boekestijn en De Wijk ook niet. Buitenhof staat in de bron onder zaterdag 12 december, maar is de uitzending van zondag 13 december.
 
+## Vandaag
+*Uit de NOS Wekdienst van maandag 14 december, in eigen woorden. Sport weggelaten.*
+- **Nieuwe eurobiljetten.** De ECB maakt het ontwerp bekend. Inwoners van de EU konden eerder dit jaar meedenken; uit de inzendingen koos de ECB tien ontwerpers, onder wie één Nederlander.
+- **Thorbeckelezing.** Femke Halsema spreekt in Den Haag over de betekenis en bescherming van het vrije woord. Ook wordt de Thorbeckeprijs voor welsprekendheid aan een politicus uitgereikt.
+
+[NOS Wekdienst 14/12](https://nos.nl/artikel/2643747-wekdienst-14-12-bekendmaking-nieuwe-eurobiljetten-halsema-houdt-thorbeckelezing)
+
 ---
 *De teksten zijn automatisch uitgeschreven. Namen en wie wat zei kunnen ernaast zitten; luister terug voordat je iets aanhaalt.*
 
-**Bronnen:** Buitenhof, NPO / VPRO / AVROTROS / BNNVARA, 13 december 2026 · WNL op Zondag, NPO / WNL, 13 december 2026 · Pauw & De Wit, NPO / BNNVARA, 13 december 2026 · Nieuwsuur, NOS / NTR, 13 december 2026
+**Bronnen:** Buitenhof, NPO / VPRO / AVROTROS / BNNVARA, 13 december 2026 · WNL op Zondag, NPO / WNL, 13 december 2026 · Pauw & De Wit, NPO / BNNVARA, 13 december 2026 · Nieuwsuur, NOS / NTR, 13 december 2026 · NOS Wekdienst, 14 december 2026
