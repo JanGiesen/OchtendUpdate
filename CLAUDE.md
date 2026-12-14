@@ -41,14 +41,30 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 4. **Vandaag**: het blok "Wat kun je vandaag verwachten?" uit de **NOS Wekdienst van vandaag** (nos.nl, kop "Wekdienst <d>/<m>: …", verschijnt rond 6 uur). Haal het op met WebFetch, vat elk punt samen **in eigen woorden** (niet letterlijk overnemen), laat sport weg, en zet het als één of twee stemteksten aan het eind: "En dan vandaag. …". Geen fragmenten in dit blok. Staat de Wekdienst er nog niet, laat het blok dan weg en meld dat.
 5. De vaste slotzin (zie Vaste keuzes). Noem de NOS als bron in het vandaag-blok zelf.
 
-## Dagelijkse run (in de cloud, in twee delen; Mac hoeft niet aan)
+## Dagelijkse run (in de cloud; Mac hoeft niet aan)
 
 De podcast wordt gemonteerd door de GitHub Action `.github/workflows/maak-aflevering.yml`. Die start vanzelf
 zodra er een nieuw `archief/<dag>/draaiboek.json` op main staat, spreekt in met Azure (secret
 `AZURE_SPEECH_KEY`), monteert, zet de aflevering op gh-pages en bewaart `podcast-bronnen.md` in het archief.
 `<dag>` is altijd de dag van de uitzendingen (gisteren), JJJJ-MM-DD. Een `draaiboek-concept.json` start de Action niet.
 
+### Deel 0 — vroege dienst (± 2:30): alleen op dagen dat Jan vroeg moet werken
+
+Jan rijdt bij een vroege dienst al om 4:15 weg; dan moet de aflevering vóór die tijd klaarstaan.
+
+1. Kijk of Jan vandaag een vroege dienst heeft: `ROOSTER_ICS=<adres uit de geplande taak> python3 tools/vroege_dienst.py`
+   (een dienst die vóór 7:00 begint; afwezig/weekenddag/vakantie tellen niet). Het adres van de roosterfeed is
+   privé en staat alleen in de prompt van de geplande taak: **nooit in de repo, een commit of een bestand zetten.**
+2. Print het `NEE`: stop meteen, doe niets en meld niets.
+3. Print het `JA`: doe deel 1 en deel 2 in één keer, met deze verschillen: **geen Wekdienst-blok** (sla stap 3 van
+   deel 2 over), wel de vaste slotzin, en schrijf in `archief/<dag>/status.md` "Vroege dienst: aflevering om ±2:30
+   gemaakt". Late uitzendingen die nog niet zijn uitgeschreven, ontbreken dan; noem ze in de melding. Push
+   `draaiboek.json` zo snel mogelijk; de Action heeft ±3 minuten nodig.
+4. Meld Jan (pushmelding) dat de aflevering klaarstaat voor in de auto, met één regel per moment.
+
 ### Deel 1 — vroeg (± 5 uur): briefing en concept-draaiboek
+
+0. Staat `archief/<dag>/draaiboek.json` er al (vroege dienst, deel 0 heeft het al gedaan): stop meteen, niets melden.
 
 1. **Ophalen.** Zorg dat de repo JanGiesen/OchtendUpdate in de sessie zit (add_repo, push) en clone main.
 2. **Briefing** volgens `skill/SKILL.md` (stappen 1–4), met `config/voorkeuren.json` als voorkeuren:
@@ -69,6 +85,8 @@ zodra er een nieuw `archief/<dag>/draaiboek.json` op main staat, spreekt in met 
    naar main. Geen pushmelding.
 
 ### Deel 2 — rond 7 uur: Wekdienst erbij en afmaken
+
+0. Staat `archief/<dag>/draaiboek.json` er al (vroege dienst, deel 0 heeft het al gedaan): stop meteen, niets melden.
 
 1. **Ophalen** zoals in deel 1. Zoek `archief/<dag>/draaiboek-concept.json`. Ontbreekt het (deel 1 mislukt), doe
    dan eerst deel 1 helemaal en ga daarna verder.
@@ -121,4 +139,5 @@ maakt dan een issue. Overnemen (alleen als Jan erom vraagt):
 - `.github/workflows/check-update.yml`: wekelijkse check op een nieuwe versie van Jeroens skill (maakt een issue).
 - `maak_podcast.py`: draaiboekdeel `{"geluid": "leader"}` speelt `$TALKSHOW_MAP/leader.mp3` af; een tweede fragment uit hetzelfde programma hoeft het programma niet te noemen; de bronzin komt vóór een slotzin tot 200 tekens.
 - `.github/workflows/maak-leader.yml`: laat ElevenLabs leader-varianten maken (secret `ELEVENLABS_API_KEY`) in `config/leader-kandidaten/`.
+- `tools/vroege_dienst.py`: kijkt in Jan's roosterfeed (iCal, adres via `ROOSTER_ICS`) of er vandaag een dienst vóór 7:00 begint.
 - `tools/bouw_feed.py`: cover-adres krijgt een versie (`?v=`), zodat podcast-apps een nieuwe cover ophalen.
