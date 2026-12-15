@@ -97,7 +97,15 @@ Pauw & De Wit
 
 **Verder:** Bureau Buitenland had twee afleveringen, waarvan één over El Niño. Buitenhof en WNL op Zondag zenden op maandag niet uit.
 
+## Vandaag
+*Uit de NOS Wekdienst van dinsdag 15 december, in eigen woorden.*
+- **Belastingplan en box 3.** De Eerste Kamer stemt over het Belastingplan 2027. De VVD stemde in de Tweede Kamer tegen, maar de senaatsfractie zegt voor te zijn. Later vandaag volgt de stemming over de box 3-wet.
+- **Weiteveen.** Het hof in Leeuwarden doet uitspraak in hoger beroep tegen Richard K. (53), die zijn buren Sam en Ineke doodschoot. De rechtbank gaf hem levenslang en het OM eist dat opnieuw. Volgens zijn advocaten schoot hij in een opwelling.
+- **G20, dag twee.** Op de agenda staan onder meer de wereldeconomie en de oorlog in Oekraïne.
+
+[NOS Wekdienst 15/12](https://nos.nl/artikel/2643883-wekdienst-15-12-eerste-kamer-stemt-over-belastingplan-uitspraak-in-hoger-beroep-om-dubbele-moord-weiteveen)
+
 ---
 *De teksten zijn automatisch uitgeschreven. Namen en wie wat zei kunnen ernaast zitten; luister terug voordat je iets aanhaalt.*
 
-**Bronnen:** RENZE, RTL 4, 14 december 2026 · Pauw & De Wit, NPO / BNNVARA, 14 december 2026 · Nieuwsuur, NOS / NTR, 14 december 2026 · Eva, NPO / AVROTROS, 14 december 2026 · Sven op 1, NPO Radio 1 / WNL, 14 december 2026 · Bureau Buitenland (twee afleveringen), NPO Radio 1 / VPRO, 14 december 2026 · Boekestijn en De Wijk, BNR, 14 december 2026
+**Bronnen:** RENZE, RTL 4, 14 december 2026 · Pauw & De Wit, NPO / BNNVARA, 14 december 2026 · Nieuwsuur, NOS / NTR, 14 december 2026 · Eva, NPO / AVROTROS, 14 december 2026 · Sven op 1, NPO Radio 1 / WNL, 14 december 2026 · Bureau Buitenland (twee afleveringen), NPO Radio 1 / VPRO, 14 december 2026 · Boekestijn en De Wijk, BNR, 14 december 2026 · NOS Wekdienst, 15 december 2026
