@@ -93,7 +93,15 @@ Sven op 1 · Nieuwsuur · Boekestijn en De Wijk
 
 **Verder:** Arend Jan Boekestijn was er niet bij in zijn eigen podcast; Stefan de Vries viel in. Buitenhof en WNL op Zondag zenden op dinsdag niet uit.
 
+## Vandaag
+*Uit de NOS Wekdienst van woensdag 16 december, in eigen woorden.*
+- **Spreidingswet.** Minister Van den Brink (Asiel en Migratie) komt met het verdeelbesluit. Leveren de provincies op tijd genoeg opvangplekken, dan neemt hij hun verdeling over. Zo niet, dan maakt het ministerie er zelf een.
+- **Tweede Kamer.** Debatten over verkeersveiligheid en over de eerste stikstofwet van minister Van Essen. Minister Karremans wil een minimumleeftijd van 14 jaar voor fatbikes, maar niet voor andere e-bikes.
+- **Erasmusschutter.** Het hof doet uitspraak in het hoger beroep tegen Fouad L. (35), over de dood van zijn 14-jarige buurmeisje, haar moeder en een docent in september 2023. Het OM eist dertig jaar cel en tbs met dwangverpleging.
+
+[NOS Wekdienst 16/12](https://nos.nl/artikel/2644106-wekdienst-16-12-verdeelbesluit-spreidingswet-hoger-beroep-erasmusschutter)
+
 ---
 *De teksten zijn automatisch uitgeschreven. Namen en wie wat zei kunnen ernaast zitten; luister terug voordat je iets aanhaalt.*
 
-**Bronnen:** RENZE, RTL 4, 15 december 2026 · Pauw & De Wit, NPO / BNNVARA, 15 december 2026 · Nieuwsuur, NOS / NTR, 15 december 2026 · Eva, NPO / AVROTROS, 15 december 2026 · Sven op 1, NPO Radio 1 / WNL, 15 december 2026 · Bureau Buitenland, NPO Radio 1 / VPRO, 15 december 2026 · Boekestijn en De Wijk, BNR, 15 december 2026
+**Bronnen:** RENZE, RTL 4, 15 december 2026 · Pauw & De Wit, NPO / BNNVARA, 15 december 2026 · Nieuwsuur, NOS / NTR, 15 december 2026 · Eva, NPO / AVROTROS, 15 december 2026 · Sven op 1, NPO Radio 1 / WNL, 15 december 2026 · Bureau Buitenland, NPO Radio 1 / VPRO, 15 december 2026 · Boekestijn en De Wijk, BNR, 15 december 2026 · NOS Wekdienst, 16 december 2026
