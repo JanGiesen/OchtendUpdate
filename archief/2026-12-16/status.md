@@ -7,3 +7,5 @@ Deel 1 klaar: briefing en concept-draaiboek staan er.
 - Lengte concept: 12,7 minuten (controleer, zonder de weerzin). Er is ruimte voor het vandaag-blok binnen de 15 minuten.
 - Titel staat al op "Donderdag 17 December (#4)".
 - De politiek journalist aan tafel bij Eva heet Joost; zijn achternaam staat niet in de bron en is daarom weggelaten.
+
+Deel 2 klaar: Wekdienst van 17 december (verschenen om 06:29) toegevoegd, draaiboek afgemaakt.

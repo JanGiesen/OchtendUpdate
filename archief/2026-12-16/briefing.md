@@ -101,7 +101,15 @@ Nieuwsuur · Pauw & De Wit
 
 **Verder:** Raymond van Barneveld won zijn eerste partij op het WK darts. Arend Jan Boekestijn was er weer niet bij; Stefan de Vries viel in. Buitenhof en WNL op Zondag zenden op woensdag niet uit.
 
+## Vandaag
+*Uit de NOS Wekdienst van donderdag 17 december, in eigen woorden.*
+- **Schoonmakers.** Landelijke actiedag in Utrecht, voor een betere cao.
+- **Rente.** De Europese Centrale Bank neemt een rentebesluit voor de eurozone. De verwachting is dat de rente omhooggaat.
+- **Zelensky in Brussel.** De Oekraïense president praat onder anderen met Ursula von der Leyen, voorzitter van de Europese Commissie.
+
+[NOS Wekdienst 17/12](https://nos.nl/artikel/2644289-wekdienst-17-12-schoonmakers-staken-in-utrecht-ecb-neemt-rentebesluit)
+
 ---
 *De teksten zijn automatisch uitgeschreven. Namen en wie wat zei kunnen ernaast zitten; luister terug voordat je iets aanhaalt.*
 
-**Bronnen:** RENZE, RTL 4, 16 december 2026 · Pauw & De Wit, NPO / BNNVARA, 16 december 2026 · Nieuwsuur, NOS / NTR, 16 december 2026 · Eva, NPO / AVROTROS, 16 december 2026 · Sven op 1, NPO Radio 1 / WNL, 16 december 2026 · Bureau Buitenland, NPO Radio 1 / VPRO, 16 december 2026 · Boekestijn en De Wijk, BNR, 16 december 2026
+**Bronnen:** RENZE, RTL 4, 16 december 2026 · Pauw & De Wit, NPO / BNNVARA, 16 december 2026 · Nieuwsuur, NOS / NTR, 16 december 2026 · Eva, NPO / AVROTROS, 16 december 2026 · Sven op 1, NPO Radio 1 / WNL, 16 december 2026 · Bureau Buitenland, NPO Radio 1 / VPRO, 16 december 2026 · Boekestijn en De Wijk, BNR, 16 december 2026 · NOS Wekdienst, 17 december 2026
