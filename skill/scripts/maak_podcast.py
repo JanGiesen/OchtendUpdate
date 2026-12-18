@@ -209,9 +209,10 @@ class Bron:
     def __init__(self, werk: Path):
         self.werk, self.klaar = werk, {}
 
-    def haal(self, aflevering: dict) -> tuple[Path, bytes | None, bytes | None]:
+    def haal(self, aflevering: dict, vers: bool = False) -> tuple[Path, bytes | None, bytes | None]:
+        """`vers`: haal het geluid opnieuw op, ook als het er al is (andere reclame, andere kans om te vinden)."""
         eid = aflevering["episode_id"]
-        if eid in self.klaar:
+        if eid in self.klaar and not vers:
             return self.klaar[eid]
         url, pad = aflevering["luister"], self.werk / f"aflevering-{eid}.audio"
         if "youtube.com" in url:
@@ -226,7 +227,7 @@ class Bron:
                 except OSError:
                     pass
         bewaard = opslag / f"{eid}.audio"
-        if bewaard.exists() and bewaard.stat().st_size > 0:
+        if bewaard.exists() and bewaard.stat().st_size > 0 and not vers:
             print(f"  geluid van {aflevering['podcast']} (al opgehaald) …", file=sys.stderr)
         else:
             print(f"  geluid ophalen van {aflevering['podcast']} …", file=sys.stderr)
@@ -268,6 +269,19 @@ class Bron:
         wisselend = [bool(WISSELENDE_RECLAME.search(x["aflevering"]["luister"])) for x in fragmenten]
         gemeten = [self.meet(x["aflevering"], x["start"], x["einde"]) if w else 0.0
                    for x, w in zip(fragmenten, wisselend)]
+        # Elke download heeft andere reclame. Is er in een aflevering iets niet terug te vinden, haal hem dan
+        # opnieuw op (hooguit twee keer) en meet álle fragmenten uit die aflevering opnieuw op het nieuwe bestand.
+        for eid in {x["aflevering"]["episode_id"] for x, w, g in zip(fragmenten, wisselend, gemeten) if w and g is None}:
+            idx = [i for i, x in enumerate(fragmenten) if x["aflevering"]["episode_id"] == eid]
+            for poging in range(2):
+                if all(gemeten[i] is not None for i in idx):
+                    break
+                print(f"  {fragmenten[idx[0]]['aflevering']['podcast']}: fragment niet gevonden, geluid opnieuw ophalen …",
+                      file=sys.stderr)
+                self.haal(fragmenten[idx[0]]["aflevering"], vers=True)
+                nieuw = [self.meet(fragmenten[i]["aflevering"], fragmenten[i]["start"], fragmenten[i]["einde"]) for i in idx]
+                for i, g in zip(idx, nieuw):   # het bestand is vervangen: alleen deze metingen gelden nog
+                    gemeten[i] = g
         uit = []
         for x, w, schuif in zip(fragmenten, wisselend, gemeten):
             if schuif is not None:
@@ -281,7 +295,8 @@ class Bron:
                 uit.append((schuif, begin + f"verschuiving overgenomen van een ander fragment uit dezelfde uitzending "
                                             f"({schuif:+.1f} s), luister het na".replace(".", ",")))
             else:
-                uit.append((0.0, begin + "het kan verschoven zijn, luister het na"))
+                # Zonder enig houvast zou er een willekeurig stuk (vaak reclame) in de podcast komen: overslaan.
+                uit.append((None, begin + "ook na opnieuw ophalen niet; dit fragment is overgeslagen"))
         return uit
 
     def knip(self, aflevering: dict, start: float, einde: float, uit: Path, schuif: float = 0.0) -> None:
@@ -753,12 +768,19 @@ def cmd_maak(args) -> None:
         # Eerst van alle fragmenten de verschuiving bepalen, dan pas knippen: een fragment dat niet op het
         # geluid te vinden is, leent de verschuiving van een ander fragment uit dezelfde aflevering.
         fragmenten = [(nr, x) for nr, x in enumerate(delen, 1) if x["soort"] == "fragment"]
-        schuiven = {}
+        schuiven, overslaan = {}, set()
         for (nr, x), (schuif, w) in zip(fragmenten, bron.verschuivingen([x for _, x in fragmenten])):
             schuiven[nr] = schuif
             if w:
                 waarschuwingen.append(f"deel {nr} ({x['aflevering']['podcast']}): {w}")
+            if schuif is None:
+                overslaan.add(nr)
+                # De inleiding hoort bij dit fragment als die er direct voor staat en zelf niet de opening is.
+                if nr > 2 and delen[nr - 2]["soort"] == "stem" and (nr == len(delen) or delen[nr]["soort"] != "fragment"):
+                    overslaan.add(nr - 1)
         for nr, x in enumerate(delen, 1):
+            if nr in overslaan:
+                continue
             wav = werk / f"deel-{nr:03}.wav"
             if x["soort"] == "stem":
                 print(f"  stem {nr} …", file=sys.stderr)

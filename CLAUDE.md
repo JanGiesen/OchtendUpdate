@@ -141,4 +141,5 @@ maakt dan een issue. Overnemen (alleen als Jan erom vraagt):
 - `maak_podcast.py`: draaiboekdeel `{"geluid": "leader"}` speelt `$TALKSHOW_MAP/leader.mp3` af; een tweede fragment uit hetzelfde programma hoeft het programma niet te noemen; de bronzin komt vóór een slotzin tot 200 tekens.
 - `.github/workflows/maak-leader.yml`: laat ElevenLabs leader-varianten maken (secret `ELEVENLABS_API_KEY`) in `config/leader-kandidaten/`.
 - `tools/vroege_dienst.py`: kijkt in Jan's roosterfeed (iCal, adres via `ROOSTER_ICS`) of er vandaag een dienst vóór 7:00 begint.
+- `maak_podcast.py`: is een fragment bij een uitgever met wisselende reclame (Boekestijn en De Wijk, RENZE) niet terug te vinden, dan haalt hij het geluid tot twee keer opnieuw op en meet hij opnieuw; lukt het dan nog niet en is er geen ander fragment uit die uitzending om de verschuiving van te lenen, dan slaat hij het fragment (en de inleiding direct ervoor) over in plaats van op de oude tijd te knippen (dat gaf reclame of een verkeerd stuk in de podcast).
 - `tools/bouw_feed.py`: cover-adres krijgt een versie (`?v=`), zodat podcast-apps een nieuwe cover ophalen.
