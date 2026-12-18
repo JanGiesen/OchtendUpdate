@@ -656,6 +656,36 @@ def met_aftiteling(d: dict, delen: list[dict]) -> list[dict]:
     return delen + [deel]
 
 
+# Jan verstaat Nederlands, Engels en een beetje Duits. Een fragment in een andere taal (of met de vertaling van een
+# tolk over een ander verstaanbare stem heen) hoort er niet in.
+_NL = set("de het een en van ik je jij hij zij we wij dat die dit is zijn was niet wel ook maar dan als op in met voor "
+          "aan er om naar bij nog al wat hoe heel gewoon moet kan zou heeft hebben want dus nou ja nee".split())
+_EN = set("the a an and of to in is are was were it that this you we they he she not but with for on at be have has "
+          "do does what so if or very".split())
+_DE = set("der die das und ist nicht ich wir sie er es ein eine mit auf für zu den dem des auch aber wie".split())
+
+
+def andere_taal(delen: list[dict]) -> list[str]:
+    uit = []
+    for nr, x in enumerate(delen, 1):
+        if x["soort"] != "fragment":
+            continue
+        tekst = x["tekst"].lower()
+        if re.search(r"[\u0400-\u04ff\u0600-\u06ff\u0590-\u05ff]", tekst):
+            uit.append(f"deel {nr}: dit fragment bevat geen Nederlands, Engels of Duits schrift; kies een ander fragment.")
+            continue
+        woorden = re.findall(r"[a-zà-ÿ']+", tekst)
+        if len(woorden) < 8:
+            continue
+        nl, en, de = (sum(w in t for w in woorden) / len(woorden) for t in (_NL, _EN, _DE))
+        if max(nl, en, de) < 0.2:
+            uit.append(f"deel {nr}: dit fragment lijkt niet in het Nederlands, Engels of Duits; kies een ander fragment.")
+        elif en > nl and en >= de:
+            uit.append(f"~deel {nr}: dit fragment is Engels; check dat er geen tolk over een andere taal heen praat "
+                       "(dan is het origineel vaak te horen) en dat het geen vertaalde voice-over is.")
+    return uit
+
+
 def ongenoemd(delen: list[dict]) -> list[str]:
     """Fragmenten waarvan het programma niet valt in de tekst die eraan voorafgaat: de luisteraar weet dan
     niet waar hij naar luistert."""
@@ -689,8 +719,8 @@ def cmd_controleer(args) -> None:
     d = lees(args.draaiboek)
     delen = opgezocht(d)
     overzicht(met_aftiteling(d, delen))
-    for w in ongenoemd(delen):
-        print(f"LET OP: {w}")
+    for w in ongenoemd(delen) + andere_taal(delen):
+        print(f"OPMERKING: {w[1:]}" if w.startswith("~") else f"LET OP: {w}")
 
 
 def cmd_maak(args) -> None:
@@ -708,7 +738,7 @@ def cmd_maak(args) -> None:
             stop(f"geen stem gekozen. Bekijk ze met `maak_podcast.py stemmen --dienst {dienst}` en geef er een mee "
                  "met --stem, in het draaiboek of in de voorkeuren.")
     delen = opgezocht(d)
-    waarschuwingen = ongenoemd(delen)
+    waarschuwingen = ongenoemd(delen) + [w for w in andere_taal(delen) if not w.startswith("~")]
     delen = met_aftiteling(d, delen)
     overzicht(delen)
     uit = Path(args.uit).expanduser()
