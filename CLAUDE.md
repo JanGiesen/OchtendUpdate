@@ -40,7 +40,7 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 2. Jan's onderwerpen, grootste eerst, elk met 2–3 fragmenten van verschillende programma's tegenover elkaar.
 3. Overige momenten, kort ingeleid, het lichtste/leukste het laatst.
 4. **Vandaag**: het blok "Wat kun je vandaag verwachten?" uit de **NOS Wekdienst van vandaag** (nos.nl, kop "Wekdienst <d>/<m>: …", verschijnt rond 6 uur). Haal het op met WebFetch, vat elk punt samen **in eigen woorden** (niet letterlijk overnemen), laat sport weg, en zet het als één of twee stemteksten aan het eind: "En dan vandaag. …". Geen fragmenten in dit blok. Staat de Wekdienst er nog niet, laat het blok dan weg en meld dat.
-5. De vaste slotzin (zie Vaste keuzes). Noem de NOS als bron in het vandaag-blok zelf.
+5. De vaste slotzin (zie Vaste keuzes). Noem de NOS níet als bron in de stemtekst (Jan wil geen bronvermelding horen).
 
 ## Dagelijkse run (in de cloud; Mac hoeft niet aan)
 
@@ -96,7 +96,7 @@ Jan rijdt bij een vroege dienst al om 4:15 weg; dan moet de aflevering vóór di
    de beste momenten op een passende plek in het draaiboek.
 3. **Wekdienst.** Haal de NOS Wekdienst van vandaag op (WebFetch/WebSearch, kop "Wekdienst <d>/<m>: …", nos.nl)
    en vat het blok "Wat kun je vandaag verwachten?" samen **in eigen woorden**, zonder sport, als één of twee
-   stemteksten aan het eind: "En dan vandaag. …", met de NOS als bron. Staat de Wekdienst er nog niet, laat het
+   stemteksten aan het eind: "En dan vandaag. …", zonder de NOS als bron te noemen. Staat de Wekdienst er nog niet, laat het
    blok weg en meld dat. Zet het blok ook onderaan de briefing onder "## Vandaag".
 4. **Afmaken**: de vaste slotzin, titel `<Weekdag> <d> <Maand> (#<n>)` (zie Vaste keuzes), opslaan als
    `archief/<dag>/draaiboek.json`, `controleer` draaien tot schoon, briefing en draaiboek committen en pushen.
