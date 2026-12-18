@@ -663,7 +663,8 @@ def aftiteling(delen: list[dict]) -> str:
 def met_aftiteling(d: dict, delen: list[dict]) -> list[dict]:
     """Zet de bronnen vóór de afscheidszin, of aan het eind als die er niet is."""
     zin = aftiteling(delen)
-    if not zin or d.get("aftiteling") is False:
+    uit = d.get("aftiteling", voorkeuren().get("aftiteling"))
+    if not zin or uit is False:
         return delen
     deel = {"soort": "stem", "tekst": zin, "aftiteling": True}
     if delen[-1]["soort"] == "stem" and len(delen[-1]["tekst"]) < 200:
@@ -822,7 +823,8 @@ def cmd_maak(args) -> None:
     lijstje.write_text(bronnenlijst(titel, hoofdstukken), encoding="utf-8")
     print(f"\nKlaar: {uit} ({lengte(uit) / 60:.1f} min, {'met' if bedbron else 'zonder'} bedje)"
           f"{' — PROEF met computerstem' if args.proef else ''}")
-    print(f"Bronnen: {lijstje} (ook als hoofdstukken in het bestand, en uitgesproken aan het eind)")
+    print(f"Bronnen: {lijstje} (ook als hoofdstukken in het bestand"
+          f"{', en uitgesproken aan het eind' if any(h.get('aftiteling') for h in hoofdstukken) else ''})")
     if not bedbron:
         print("Geen bedje gevonden: maak er een met `maak_podcast.py bedje`, of geef een eigen bestand mee met --bedje.")
     for w in waarschuwingen:
