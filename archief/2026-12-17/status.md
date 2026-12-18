@@ -8,3 +8,6 @@ Deel 1 klaar: briefing en concept-draaiboek staan er.
 - Titel staat al op "Vrijdag 18 December (#5)".
 - Let op sprekerlabels: bij Pauw & De Wit zijn "Hans Spekman" en "Maarten van Rossem" bijna overal omgewisseld, bij RENZE "Gijs Rademaker" en "Tom van 't Einde". In het draaiboek is daarmee rekening gehouden.
 - Eva was gisteren voor het laatst dit jaar (terug 11 januari); volgens NOS-verslaggever Jeroen presenteert Rob Trip vandaag zijn laatste Journaal.
+
+Deel 2 (± 6:45): draaiboek.json af met slotzin, controle schoon (13,2 minuten). Geen nagekomen uitzendingen nodig.
+- Wekdienst van 18/12 niet gevonden: zoeken gaf nog geen resultaat en nos.nl was niet bereikbaar voor de fetch-tool. Vandaag-blok weggelaten.

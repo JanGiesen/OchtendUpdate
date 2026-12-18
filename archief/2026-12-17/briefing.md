@@ -86,6 +86,9 @@ Nieuwsuur · Bureau Buitenland · Boekestijn en De Wijk
 
 **Verder:** sport bleef buiten de keuze; bij Eva kwamen Gakpo's doelpunt na de dood van zijn zoontje en het olympisch goud van Jutta Leerdam langs. Arend Jan Boekestijn was er weer niet; Stefan de Vries viel in. Buitenhof en WNL op Zondag zenden op donderdag niet uit.
 
+## Vandaag
+*De NOS Wekdienst van vrijdag 18 december was om 6:45 nog niet te vinden; dit blok ontbreekt in de aflevering.*
+
 ---
 *De teksten zijn automatisch uitgeschreven. Namen en wie wat zei kunnen ernaast zitten (bij Pauw & De Wit en RENZE waren sprekerlabels omgewisseld); luister terug voordat je iets aanhaalt.*
 
