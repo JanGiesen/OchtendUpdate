@@ -86,7 +86,10 @@ jobs:
 
       - name: Bronnen bewaren
         run: |
+          # Naam en e-mail in de repo zelf, zodat ook de rebase hieronder ze heeft
+          # (als er tijdens het monteren nog iets op main is gezet).
+          git config user.name "OchtendUpdate"
+          git config user.email "ochtendupdate@users.noreply.github.com"
           git add "archief/${{ steps.dag.outputs.dag }}"
-          git diff --cached --quiet || git -c user.name="OchtendUpdate" -c user.email="ochtendupdate@users.noreply.github.com" \
-            commit -q -m "Bronnen ${{ steps.dag.outputs.dag }}"
+          git diff --cached --quiet || git commit -q -m "Bronnen ${{ steps.dag.outputs.dag }}"
           git pull -q --rebase origin main && git push -q origin HEAD:main
