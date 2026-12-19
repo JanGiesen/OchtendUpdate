@@ -9,3 +9,7 @@ Deel 1 klaar (± 4:30): briefing en concept-draaiboek staan er.
 - Titel staat al op "Zaterdag 19 December (#6)".
 - Let op sprekerlabels: bij Boekestijn en De Wijk is "Arend Jan Boekestijn" in werkelijkheid presentator Hugo Reitsma (Stefan de Vries viel in voor Boekestijn). Bij Bureau Buitenland zijn "Sanne Derks" en "Edwin Koopman" omgewisseld.
 - Taal: de twee Engelse fragmenten (Mohammed in Bureau Buitenland, de dochter van Clare Wood in Nieuwsuur) zijn de sprekers zelf, geen voice-over. Fragmenten met een Nederlandse voice-over over Arabisch of Engels zijn bewust weggelaten.
+
+Deel 2 klaar (± 6:45): slotzin erbij, opgeslagen als draaiboek.json, controleer schoon (11,6 min).
+- Café Kockelmann stond er om 6:40 nog steeds niet in; niet aangevuld.
+- Wekdienst van 19/12 nog niet te vinden; vandaag-blok weggelaten.
