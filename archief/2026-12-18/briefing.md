@@ -57,6 +57,9 @@ RENZE · Nieuwsuur · Bureau Buitenland
 
 **Verder:** geen Eva (winterstop tot 11 januari) en geen Pauw & De Wit (op vrijdag niet). Café Kockelmann van vrijdagavond stond er om half vijf nog niet in.
 
+## Vandaag
+*De NOS Wekdienst van zaterdag 19 december was om ± 6:45 nog niet te vinden; dit blok ontbreekt in de aflevering.*
+
 *Automatisch transcript: namen en citaten kunnen afwijken. Luister na voordat je iets aanhaalt.*
 
 **Bronnen:** RENZE, RTL 4, 18 december 2026 · Nieuwsuur, NOS / NTR, 18 december 2026 · Boekestijn en De Wijk, BNR, 18 december 2026 · Bureau Buitenland, NPO Radio 1 / VPRO, 18 december 2026 · Sven op 1, NPO Radio 1 / WNL, 18 december 2026
