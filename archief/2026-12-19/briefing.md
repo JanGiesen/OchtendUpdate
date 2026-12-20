@@ -54,6 +54,10 @@ Café Kockelmann (senator Goedele Liekens)
 
 **Verder:** Op zaterdag zenden Eva, RENZE, Pauw & De Wit, Bureau Buitenland en Boekestijn en De Wijk niet uit. Nieuwsuur van zaterdagavond stond er om 5 uur nog niet in (vorige zaterdag wel); Buitenhof en WNL op Zondag zijn pas vandaag.
 
+
+## Vandaag
+*De NOS Wekdienst van zondag 20 december was om ± 6:45 nog niet te vinden (zaterdag verscheen hij pas om 8:05); dit blok ontbreekt in de aflevering.*
+
 ---
 *Automatisch transcript: namen en woorden kunnen afwijken, en de sprekerlabels zitten er in deze uitzending vaak naast (reportage-stemmen van ministers staan onder Mats Akkerman of Goedele Liekens). Luister na wie iets wil aanhalen.*
 
