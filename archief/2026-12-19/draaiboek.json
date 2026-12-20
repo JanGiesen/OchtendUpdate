@@ -1,42 +1,201 @@
 {
  "titel": "Zondag 20 December (#7)",
  "delen": [
-  {"stem": "Goedemorgen Jan! Dit is je OchtendUpdate van zondag twintig december. {weer} Een stille zaterdag, dus vandaag de laatste Café Kockelmann van het jaar, van vrijdagavond. Mona Keijzer komt binnen met zes zetels terwijl haar eigen kiezers vinden dat er te veel partijen zijn, Hans Vijlbrief beantwoordt één vraag nooit meer, en niet elke minister juicht even hard voor de politicus van het jaar."},
-  {"geluid": "leader"},
-  {"stem": "Eerst de laatste peiling van het jaar, bij Café Kockelmann, de vrijdagavond van Sven op één. Peter Kanne van Ipsos I en O ziet een nieuwkomer."},
-  {"fragment": {"aflevering": 25851, "van": "Ja, zullen we misschien heel even links beginnen", "tot": "die drie gaan grotendeels naar vooruit CVN.", "rond": "16:23"}},
-  {"stem": "Eenentachtig procent van de kiezers vindt dat er te veel partijen zijn. Dan de vraag van Sven."},
-  {"fragment": {"aflevering": 25851, "van": "Ja, en hoe denkt de achterman van Mona Keijzer", "tot": "En dan hebben we één grote partij op rechts.", "rond": "18:01"}},
-  {"stem": "Tegen versnippering is ook een middel."},
-  {"fragment": {"aflevering": 25851, "van": "Een kiesdrempel, we hebben voorgelegd,", "tot": "maar dat zijn zeven of acht zetels.", "rond": "18:41"}},
-  {"stem": "Keijzer staat op zes. De verklaring is kort."},
-  {"fragment": {"aflevering": 25851, "van": "Waarom stemmen mensen eigenlijk op die partij?", "tot": "Ja, zo simpel is het.", "rond": "19:22"}},
-  {"stem": "Kanne vroeg kiezers ook waar ze de partijen zien, van links tot rechts. Het midden loopt leeg."},
-  {"fragment": {"aflevering": 25851, "van": "Maar met name het CDA zie je,", "tot": "die dat een beetje aan zijn kont heeft hangen, toch?", "rond": "20:48"}},
-  {"stem": "Die politicus van het jaar is Henri Bontenbal, met een klein verschil. Verslaggever Mats Akkerman bracht het nieuws naar de ministerraad."},
-  {"fragment": {"aflevering": 25851, "van": "Maar met een hele kleine marge werd het Henri Bontenbal,", "tot": "Wij van WC eens? Ja, dat sowieso.", "rond": "12:56"}},
-  {"stem": "Aan tafel zat minister Hans Vijlbrief. In het kabinet is er een prijs voor wie de meeste regels schrapt. Vijlbrief werd derde. De Belgische senator Goedele Liekens luistert mee."},
-  {"fragment": {"aflevering": 25851, "van": "Ja, een gouden schaar. Die heb ik van mijn collega's", "tot": "Ik ga hem invoeren, ik vind het een goed plan.", "rond": "11:29"}},
-  {"stem": "Minder vrolijk: baggeraar Boskalis verhuist zijn hoofdkantoor naar Luxemburg. Sven telt mee."},
-  {"fragment": {"aflevering": 25851, "van": "We hebben Shell niet meer,", "tot": "Ik baal er ook van.", "rond": "7:05"}},
-  {"stem": "Wel door de ministerraad: technici van buiten Europa halen voor de sectoren met tekorten, A I incluis. Dan komt er een foto in beeld."},
-  {"fragment": {"aflevering": 25851, "van": "In specifiek sectoren waar tekorten in zijn", "tot": "waarom niet?", "rond": "7:48"}},
-  {"stem": "Vijlbrief begon het jaar met harde bezuinigingen op de sociale zekerheid. Ze zijn allemaal van tafel. Zijn verklaring."},
-  {"fragment": {"aflevering": 25851, "van": "Er stonden twee maatregelen in die wel echt belangrijk waren.", "tot": "En ik spiegel een klein beetje aan Jan de Koning.", "rond": "29:39"}},
-  {"stem": "En hij had iets meegenomen."},
-  {"fragment": {"aflevering": 25851, "van": "Nou ja, ik dacht, ik ga hier vanavond naartoe", "tot": "Daar staat Wim Kok onder als voorzitter van de FNV.", "rond": "30:21"}},
-  {"stem": "Nu moet de polder een nieuw akkoord sluiten. Sven probeert het in de put te praten, en Liekens weet hoe het in België afliep."},
-  {"fragment": {"aflevering": 25851, "van": "Nee, maar er is ook niemand die wil opdraaien voor een bezuiniging.", "tot": "Dat gaat u niet lukken.", "rond": "33:13"}},
-  {"stem": "Sybrand Buma moet het minderheidskabinet een routekaart geven. Mats Akkerman zocht uit hoe vaak hij de premier al sprak."},
-  {"fragment": {"aflevering": 25851, "van": "Ja, dat is toch bijzonder, want drie weken geleden", "tot": "bleek achteraf ook het enige gesprek te zijn.", "rond": "34:38"}},
-  {"stem": "En dan de zes en een half miljard die Vijlbrief niet kon bezuinigen."},
-  {"fragment": {"aflevering": 25851, "van": "En geeft dat u ook vertrouwen dat een deel", "tot": "Ik heb me echt voorgenomen.", "rond": "36:06"}},
-  {"stem": "In België viel het kabinet-De Wever. Liekens zit in de Senaat, en die wil De Wever afschaffen."},
-  {"fragment": {"aflevering": 25851, "van": "Hij wil eigenlijk ook voor de Eerste Kamer af,", "tot": "Dat is ongezien dus.", "rond": "25:34"}},
-  {"stem": "Tot slot Stef Bos. Hij schreef voor de uitzending een lied over het politieke jaar. Waar het begon."},
-  {"fragment": {"aflevering": 25851, "van": "Ik denk ik, nou whatever je vind van Jetten,", "tot": "Wij moeten weer eens niet zo bang zijn.", "rond": "40:33"}},
-  {"stem": "Het lied heet Het roer moet om. Sven sluit het seizoen af."},
-  {"fragment": {"aflevering": 25851, "van": "Nee, ik ben het totaal met Stef eens.", "tot": "niet vooruit Mona, echt vooruit.", "rond": "44:02"}},
-  {"stem": "Zo! Nu ben je helemaal bijgepraat en kan je geïnformeerd aan je dag gaan beginnen. Tot morgen!"}
+  {
+   "stem": "Goedemorgen Jan! Dit is je OchtendUpdate van zondag twintig december. Vandaag wordt het vier tot tien graden, met motregen. Het blijft droog. Een stille zaterdag, dus vandaag de laatste Café Kockelmann van het jaar, van vrijdagavond. Mona Keijzer komt binnen met zes zetels terwijl haar eigen kiezers vinden dat er te veel partijen zijn, Hans Vijlbrief beantwoordt één vraag nooit meer, en niet elke minister juicht even hard voor de politicus van het jaar."
+  },
+  {
+   "geluid": "leader"
+  },
+  {
+   "stem": "Eerst de laatste peiling van het jaar, bij Café Kockelmann, de vrijdagavond van Sven op één. Peter Kanne van Ipsos I en O ziet een nieuwkomer."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Ja, zullen we misschien heel even links beginnen",
+    "tot": "die drie gaan grotendeels naar vooruit CVN.",
+    "rond": "16:23"
+   }
+  },
+  {
+   "stem": "Eenentachtig procent van de kiezers vindt dat er te veel partijen zijn. Dan de vraag van Sven."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Ja, en hoe denkt de achterman van Mona Keijzer",
+    "tot": "En dan hebben we één grote partij op rechts.",
+    "rond": "18:01"
+   }
+  },
+  {
+   "stem": "Tegen versnippering is ook een middel."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Een kiesdrempel, we hebben voorgelegd,",
+    "tot": "maar dat zijn zeven of acht zetels.",
+    "rond": "18:41"
+   }
+  },
+  {
+   "stem": "Keijzer staat op zes. De verklaring is kort."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Waarom stemmen mensen eigenlijk op die partij?",
+    "tot": "Ja, zo simpel is het.",
+    "rond": "19:22"
+   }
+  },
+  {
+   "stem": "Kanne vroeg kiezers ook waar ze de partijen zien, van links tot rechts. Het midden loopt leeg."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Maar met name het CDA zie je,",
+    "tot": "die dat een beetje aan zijn kont heeft hangen, toch?",
+    "rond": "20:48"
+   }
+  },
+  {
+   "stem": "Die politicus van het jaar is Henri Bontenbal, met een klein verschil. Verslaggever Mats Akkerman bracht het nieuws naar de ministerraad."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Maar met een hele kleine marge werd het Henri Bontenbal,",
+    "tot": "Wij van WC eens? Ja, dat sowieso.",
+    "rond": "12:56"
+   }
+  },
+  {
+   "stem": "Aan tafel zat minister Hans Vijlbrief. In het kabinet is er een prijs voor wie de meeste regels schrapt. Vijlbrief werd derde. De Belgische senator Goedele Liekens luistert mee."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Ja, een gouden schaar. Die heb ik van mijn collega's",
+    "tot": "Ik ga hem invoeren, ik vind het een goed plan.",
+    "rond": "11:29"
+   }
+  },
+  {
+   "stem": "Minder vrolijk: baggeraar Boskalis verhuist zijn hoofdkantoor naar Luxemburg. Sven telt mee."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "We hebben Shell niet meer,",
+    "tot": "Ik baal er ook van.",
+    "rond": "7:05"
+   }
+  },
+  {
+   "stem": "Wel door de ministerraad: technici van buiten Europa halen voor de sectoren met tekorten, A I incluis. Dan komt er een foto in beeld."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "In specifiek sectoren waar tekorten in zijn",
+    "tot": "waarom niet?",
+    "rond": "7:48"
+   }
+  },
+  {
+   "stem": "Vijlbrief begon het jaar met harde bezuinigingen op de sociale zekerheid. Ze zijn allemaal van tafel. Zijn verklaring."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Er stonden twee maatregelen in die wel echt belangrijk waren.",
+    "tot": "En ik spiegel een klein beetje aan Jan de Koning.",
+    "rond": "29:39"
+   }
+  },
+  {
+   "stem": "En hij had iets meegenomen."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Nou ja, ik dacht, ik ga hier vanavond naartoe",
+    "tot": "Daar staat Wim Kok onder als voorzitter van de FNV.",
+    "rond": "30:21"
+   }
+  },
+  {
+   "stem": "Nu moet de polder een nieuw akkoord sluiten. Sven probeert het in de put te praten, en Liekens weet hoe het in België afliep."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Nee, maar er is ook niemand die wil opdraaien voor een bezuiniging.",
+    "tot": "Dat gaat u niet lukken.",
+    "rond": "33:13"
+   }
+  },
+  {
+   "stem": "Sybrand Buma moet het minderheidskabinet een routekaart geven. Mats Akkerman zocht uit hoe vaak hij de premier al sprak."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Ja, dat is toch bijzonder, want drie weken geleden",
+    "tot": "bleek achteraf ook het enige gesprek te zijn.",
+    "rond": "34:38"
+   }
+  },
+  {
+   "stem": "En dan de zes en een half miljard die Vijlbrief niet kon bezuinigen."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "En geeft dat u ook vertrouwen dat een deel",
+    "tot": "Ik heb me echt voorgenomen.",
+    "rond": "36:06"
+   }
+  },
+  {
+   "stem": "In België viel het kabinet-De Wever. Liekens zit in de Senaat, en die wil De Wever afschaffen."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Hij wil eigenlijk ook voor de Eerste Kamer af,",
+    "tot": "Dat is ongezien dus.",
+    "rond": "25:34"
+   }
+  },
+  {
+   "stem": "Tot slot Stef Bos. Hij schreef voor de uitzending een lied over het politieke jaar. Waar het begon."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Ik denk ik, nou whatever je vind van Jetten,",
+    "tot": "Wij moeten weer eens niet zo bang zijn.",
+    "rond": "40:33"
+   }
+  },
+  {
+   "stem": "Het lied heet Het roer moet om. Sven sluit het seizoen af."
+  },
+  {
+   "fragment": {
+    "aflevering": 25851,
+    "van": "Nee, ik ben het totaal met Stef eens.",
+    "tot": "niet vooruit Mona, echt vooruit.",
+    "rond": "44:02"
+   }
+  },
+  {
+   "stem": "Zo! Nu ben je helemaal bijgepraat en kan je geïnformeerd aan je dag gaan beginnen. Tot morgen!"
+  }
  ]
 }
