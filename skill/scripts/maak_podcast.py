@@ -66,7 +66,7 @@ DIENSTEN = {
 }
 OPENAI_STEMMEN = ["alloy", "ash", "ballad", "coral", "echo", "fable", "nova", "onyx", "sage", "shimmer"]
 RUIMER = (0, 15, 30, 60)  # seconden geluid extra rond een fragment dat niet te vinden is, oplopend
-MAX_FRAGMENT_S = 75  # langer is geen hoogtepunt meer; knip het op of vat het samen
+MAX_FRAGMENT_S = 120  # langer is geen hoogtepunt meer; knip het op of vat het samen (bij ons 120 i.p.v. 75)
 # Uitgevers die bij elke download andere reclame invoegen: de tijden van het transcript kloppen dan niet
 # met het bestand dat je nu binnenhaalt, en het fragment moet op het geluid worden teruggezocht.
 WISSELENDE_RECLAME = re.compile(r"omny\.fm|art19|megaphone|acast|byspotify|op3\.dev|podtrac|pdst\.fm|chrt\.fm|simplecast|libsyn")
