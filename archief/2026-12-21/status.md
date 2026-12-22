@@ -6,3 +6,4 @@ Deel 1 (± 5:30 Amsterdamse tijd) gedraaid: briefing en concept-draaiboek (13,0 
 - Netwerk werkte (bubbel.jeroenwollaars.nl bereikbaar).
 - Sprekerlabels: bij Pauw & De Wit staat de OM-woordvoerder (plv. hoofdofficier Hieke Buist) onder "Erik Kaan"; bij RENZE zijn Spreker 2 en 3 de twee veiligheidsexperts (Mart de Kruif en Eric Schouten), niet zeker welke wie.
 - Concept eindigt op de momenten; Wekdienst-blok en slotzin volgen in deel 2. Titel in deel 2: "Dinsdag 22 December (#<n>)".
+Deel 2: Wekdienst 22/12 stond er nog niet (6:30), aflevering zonder vandaag-blok gemaakt.

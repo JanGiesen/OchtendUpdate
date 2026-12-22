@@ -79,3 +79,6 @@ De zesjarige Tijn haalde tien jaar geleden met een nagellakactie ruim 2,7 miljoe
 **Bronnen:** RENZE, RTL 4, 21 december 2026 · Nieuwsuur, NOS / NTR, 21 december 2026 · Pauw & De Wit, NPO / BNNVARA, 21 december 2026 · Sven op 1, NPO Radio 1 / WNL, 21 december 2026 · Boekestijn en De Wijk, BNR, 21 december 2026 · Bureau Buitenland (twee uitzendingen), NPO Radio 1 / VPRO, 21 december 2026.
 
 *Let op: de tekst is automatisch uitgeschreven en kan fouten bevatten; naluisteren is nodig voor wie iets wil aanhalen. Sprekerlabels kloppen niet altijd: bij Pauw & De Wit staat de OM-woordvoerder onder "Erik Kaan" (in de uitzending aangekondigd als plaatsvervangend hoofdofficier Hieke Buist), en bij RENZE zijn de twee veiligheidsexperts onderling verwisselbaar gelabeld.*
+
+## Vandaag
+Niet beschikbaar: de NOS Wekdienst van 22/12 stond om 6:30 nog niet online, dus het vandaag-blok is weggelaten.
