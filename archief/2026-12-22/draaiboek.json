@@ -1,267 +1,267 @@
 {
-  "titel": "Woensdag 23 December (#10)",
-  "delen": [
-    {
-      "stem": "Goedemorgen Jan! Dit is je OchtendUpdate van woensdag drieëntwintig december. {weer} Een Kamerlid noemt het schattige AI-poppetje in WhatsApp bijna misdadig, bij Nieuwsuur blijkt achttien miljoen euro in een Hongaars bos te liggen, en Jan de Hoop kan Chantal Janzen niet meer als personage zien."
-    },
-    {
-      "geluid": "leader"
-    },
-    {
-      "stem": "Eerst tv-nieuws. Jeroen Pauw heeft een fietsongeluk gehad en ligt in het ziekenhuis. Pauw en De Wit opende ermee."
-    },
-    {
-      "fragment": {
-        "aflevering": 25888,
-        "van": "We beginnen deze uitzending met een bericht over onze eigen collega Jeroen Pauw.",
-        "tot": "hou vol.",
-        "rond": "0:06"
-      }
-    },
-    {
-      "stem": "Ook Renze stond erbij stil."
-    },
-    {
-      "fragment": {
-        "aflevering": 25886,
-        "van": "Hij is bij een fietsongeluk ernstig gewond geraakt aan zijn nek",
-        "tot": "op een heel goed herstel.",
-        "rond": "1:32"
-      }
-    },
-    {
-      "stem": "Dan AI. Wie WhatsApp opent, ziet sinds kort een schattig poppetje: Muse, de AI-assistent van Meta. Bij Pauw en De Wit was Kamerlid Barbara Kathmann er duidelijk over."
-    },
-    {
-      "fragment": {
-        "aflevering": 25888,
-        "van": "Nou, ik dacht eigenlijk gelijk, als je zoiets schattigs nodig hebt",
-        "tot": "voordat je erop klikt.",
-        "rond": "2:13"
-      }
-    },
-    {
-      "stem": "Zelfde tafel. De Consumentenbond heeft een beter ontwerp voor het poppetje."
-    },
-    {
-      "fragment": {
-        "aflevering": 25888,
-        "van": "Het is allemaal niet zo onschuldig als het poppetje lijkt.",
-        "tot": "er zou niemand erop klikken.",
-        "rond": "5:07"
-      }
-    },
-    {
-      "stem": "Tim de Wit vroeg wie het poppetje al had gezien."
-    },
-    {
-      "fragment": {
-        "aflevering": 25888,
-        "van": "Nee, ik probeer zo min mogelijk WhatsApp te gebruiken.",
-        "tot": "dat heb ik niet bij nagedacht.",
-        "rond": "2:57"
-      }
-    },
-    {
-      "stem": "Dan ASML. Het Amerikaanse Congres nam de Match Act unaniem aan, en die wet raakt onze chipmachinemaker rechtstreeks. Bij Renze legt Tom van 't Einde uit waarom Europa daar de dupe van is."
-    },
-    {
-      "fragment": {
-        "aflevering": 25886,
-        "van": "Ja, en eigenlijk worden wij een beetje bestraft voor het slechte gedrag van Jensen Huang en NVIDIA",
-        "tot": "rechtstreeks in tegen onze eigen belangen.",
-        "rond": "3:01"
-      }
-    },
-    {
-      "stem": "Zelfde tafel. De wereld wil meer machines dan ASML kan maken."
-    },
-    {
-      "fragment": {
-        "aflevering": 25886,
-        "van": "Kijk, even ASML,",
-        "tot": "worstelende beren.",
-        "rond": "4:23"
-      }
-    },
-    {
-      "stem": "Wat kan Europa doen? Tom van 't Einde: dreigen, en wel met iets wat nog nooit is gebruikt."
-    },
-    {
-      "fragment": {
-        "aflevering": 25886,
-        "van": "Iets anders wat we van stal kunnen halen is de handelsbezoeker.",
-        "tot": "toen Trump Groenland wilde innemen.",
-        "rond": "10:27"
-      }
-    },
-    {
-      "stem": "Boekestijn en De Wijk kwam gisteren op hetzelfde advies uit, met China in het vizier."
-    },
-    {
-      "fragment": {
-        "aflevering": 25880,
-        "van": "Nou en als je dat kunt gaan doen",
-        "tot": "Sneller dreigen, absoluut.",
-        "rond": "22:45"
-      }
-    },
-    {
-      "stem": "Nieuwsuur over iets wat je niet verwacht: de webcamfans van Nederland. De Rotterdamse haven zet zijn livebeelden vanaf de eerste januari uit, Rijkswaterstaat deed dat al, uit angst voor spionage. Wouter Slotboom over wie er meekijkt."
-    },
-    {
-      "fragment": {
-        "aflevering": 25887,
-        "van": "Het zou kunnen zijn als hier bijvoorbeeld een militaire colonna voorbij komt",
-        "tot": "naar camera's zitten kijken.",
-        "rond": "1:22"
-      }
-    },
-    {
-      "stem": "En trucker Tony Smits, die er al jaren naar kijkt."
-    },
-    {
-      "fragment": {
-        "aflevering": 25887,
-        "van": "Ja, ik kan het wel missen, maar ik vind het wel heel jammer.",
-        "tot": "je kan het zo gek maken als je zelf wil.",
-        "rond": "5:02"
-      }
-    },
-    {
-      "stem": "Dan Hongarije na Orbán. De anticorruptiedienst deed een opvallende ontdekking in een bos."
-    },
-    {
-      "fragment": {
-        "aflevering": 25887,
-        "van": "deed de Hongaarse anticorruptiedienst een opvallende ontdekking.",
-        "tot": "Een van Orbans ministers wordt gearresteerd.",
-        "rond": "13:21"
-      }
-    },
-    {
-      "stem": "En de Eindhovense influencer Adebayor. De president van Sierra Leone stelde voor hem te ruilen tegen Bolle Jos. Kort daarna belde de Nederlandse politie hem, zegt hij. De beloning voor Bolle Jos is intussen tienvoudigd, tot twee miljoen euro."
-    },
-    {
-      "fragment": {
-        "aflevering": 25887,
-        "van": "The Dutch police call me.",
-        "tot": "The police told you that? Yes.",
-        "rond": "8:04"
-      }
-    },
-    {
-      "stem": "Bureau Buitenland, wintertafel over Frankrijk en Duitsland. Parijs-correspondent Saskia Houttuin over de nieuwe ster van rechts, burgemeester David Lisnard, en zijn campagne."
-    },
-    {
-      "fragment": {
-        "aflevering": 25879,
-        "van": "Wat me meteen wel opviel is hoe sterk hij het doet op social media.",
-        "tot": "in een hypefase zitten.",
-        "rond": "21:27"
-      }
-    },
-    {
-      "stem": "Boekestijn en De Wijk, over de onderhandelingen over Oekraïne. Rob de Wijk heeft een mening over de Amerikaanse onderhandelaars Witkoff en Kushner."
-    },
-    {
-      "fragment": {
-        "aflevering": 25880,
-        "van": "Maar dat betekent eigenlijk dat je dus geen flikker aan die Amerikaanse onderhandelaars",
-        "tot": "die onderhalingen te moeten voeren.",
-        "rond": "5:18"
-      }
-    },
-    {
-      "stem": "Pauw en De Wit over Israël. Na rellen waarbij drieënveertig agenten gewond raakten, landde de nieuwe premier Eisenkot bij Trump. Amerikanist Koen Petersen over de wapendeal die daar speelt."
-    },
-    {
-      "fragment": {
-        "aflevering": 25888,
-        "van": "Sander noemt de wapenleveranties die nu ook weer zijn afgekondigd door Trump",
-        "tot": "toestemming gekregen om dat te doen.",
-        "rond": "41:03"
-      }
-    },
-    {
-      "stem": "Zelfde tafel. De eerste jaarwisseling met vuurwerkverbod. Brandwondenarts Annabel Snoeks ziet nu al dezelfde aantallen als vorig jaar."
-    },
-    {
-      "fragment": {
-        "aflevering": 25888,
-        "van": "Ja, ik moet zeggen, in het brandwondersmetrum in Beverwijk",
-        "tot": "Vorig jaar waren het er 1240.",
-        "rond": "20:51"
-      }
-    },
-    {
-      "stem": "Renze blikte terug op het politieke jaar. Aan tafel kwam een haartheorie over Dilan Yesilgöz voorbij."
-    },
-    {
-      "fragment": {
-        "aflevering": 25886,
-        "van": "Ik heb de indruk, maar ik heb niet alle beelden",
-        "tot": "Nee, ik moet het turfen.",
-        "rond": "19:28"
-      }
-    },
-    {
-      "stem": "Zelfde tafel. Voor Kamerleden op rechts zou een badge handig zijn."
-    },
-    {
-      "fragment": {
-        "aflevering": 25886,
-        "van": "Mona Keijzer verliet de BBB,",
-        "tot": "zijn er 49 zetels rechts van de VVD.",
-        "rond": "20:12"
-      }
-    },
-    {
-      "stem": "Sven op één. Aad de Groot van zorgverzekeraar DSW moest Sven één ding beloven."
-    },
-    {
-      "fragment": {
-        "aflevering": 25878,
-        "van": "Nee, want die vergelijkingswebsites,",
-        "tot": "Dat wil ik beloven.",
-        "rond": "1:26"
-      }
-    },
-    {
-      "stem": "Zelfde gesprek. In twee duizend achtentwintig komt de tranchering van het eigen risico. De Groot over wat dat met zorgmijding doet."
-    },
-    {
-      "fragment": {
-        "aflevering": 25878,
-        "van": "Nee, dat is één voordeel.",
-        "tot": "of moet ik het niet doen.",
-        "rond": "14:17"
-      }
-    },
-    {
-      "stem": "Om af te sluiten: de kerstfilms. Jan de Hoop deelde bij Renze zijn top drie. Op drie staat een Nederlandse film met Chantal Janzen."
-    },
-    {
-      "fragment": {
-        "aflevering": 25886,
-        "van": "Maar ik heb bij Chantal Jansen altijd een beetje het probleem",
-        "tot": "want je ziet alleen Chantal.",
-        "rond": "44:05"
-      }
-    },
-    {
-      "stem": "En op één: Arnold Schwarzenegger als kerstman."
-    },
-    {
-      "fragment": {
-        "aflevering": 25886,
-        "van": "Nou, die vond ik heel leuk.",
-        "tot": "Het wordt steeds beter.",
-        "rond": "46:09"
-      }
-    },
-    {
-      "stem": "Zo! Nu ben je helemaal bijgepraat en kan je geïnformeerd aan je dag gaan beginnen. Tot morgen!"
-    }
-  ]
+ "titel": "Woensdag 23 December (#10)",
+ "delen": [
+  {
+   "stem": "Goedemorgen Jan! Dit is je OchtendUpdate van woensdag drieëntwintig december. Vandaag wordt het zes tot tien graden, met motregen. Er is een kleine kans op een bui. Een Kamerlid noemt het schattige AI-poppetje in WhatsApp bijna misdadig, bij Nieuwsuur blijkt achttien miljoen euro in een Hongaars bos te liggen, en Jan de Hoop kan Chantal Janzen niet meer als personage zien."
+  },
+  {
+   "geluid": "leader"
+  },
+  {
+   "stem": "Eerst tv-nieuws. Jeroen Pauw heeft een fietsongeluk gehad en ligt in het ziekenhuis. Pauw en De Wit opende ermee."
+  },
+  {
+   "fragment": {
+    "aflevering": 25888,
+    "van": "We beginnen deze uitzending met een bericht over onze eigen collega Jeroen Pauw.",
+    "tot": "hou vol.",
+    "rond": "0:06"
+   }
+  },
+  {
+   "stem": "Ook Renze stond erbij stil."
+  },
+  {
+   "fragment": {
+    "aflevering": 25886,
+    "van": "Hij is bij een fietsongeluk ernstig gewond geraakt aan zijn nek",
+    "tot": "op een heel goed herstel.",
+    "rond": "1:32"
+   }
+  },
+  {
+   "stem": "Dan AI. Wie WhatsApp opent, ziet sinds kort een schattig poppetje: Muse, de AI-assistent van Meta. Bij Pauw en De Wit was Kamerlid Barbara Kathmann er duidelijk over."
+  },
+  {
+   "fragment": {
+    "aflevering": 25888,
+    "van": "Nou, ik dacht eigenlijk gelijk, als je zoiets schattigs nodig hebt",
+    "tot": "voordat je erop klikt.",
+    "rond": "2:13"
+   }
+  },
+  {
+   "stem": "Zelfde tafel. De Consumentenbond heeft een beter ontwerp voor het poppetje."
+  },
+  {
+   "fragment": {
+    "aflevering": 25888,
+    "van": "Het is allemaal niet zo onschuldig als het poppetje lijkt.",
+    "tot": "er zou niemand erop klikken.",
+    "rond": "5:07"
+   }
+  },
+  {
+   "stem": "Tim de Wit vroeg wie het poppetje al had gezien."
+  },
+  {
+   "fragment": {
+    "aflevering": 25888,
+    "van": "Nee, ik probeer zo min mogelijk WhatsApp te gebruiken.",
+    "tot": "dat heb ik niet bij nagedacht.",
+    "rond": "2:57"
+   }
+  },
+  {
+   "stem": "Dan ASML. Het Amerikaanse Congres nam de Match Act unaniem aan, en die wet raakt onze chipmachinemaker rechtstreeks. Bij Renze legt Tom van 't Einde uit waarom Europa daar de dupe van is."
+  },
+  {
+   "fragment": {
+    "aflevering": 25886,
+    "van": "Ja, en eigenlijk worden wij een beetje bestraft voor het slechte gedrag van Jensen Huang en NVIDIA",
+    "tot": "rechtstreeks in tegen onze eigen belangen.",
+    "rond": "3:01"
+   }
+  },
+  {
+   "stem": "Zelfde tafel. De wereld wil meer machines dan ASML kan maken."
+  },
+  {
+   "fragment": {
+    "aflevering": 25886,
+    "van": "Kijk, even ASML,",
+    "tot": "worstelende beren.",
+    "rond": "4:23"
+   }
+  },
+  {
+   "stem": "Wat kan Europa doen? Tom van 't Einde: dreigen, en wel met iets wat nog nooit is gebruikt."
+  },
+  {
+   "fragment": {
+    "aflevering": 25886,
+    "van": "Iets anders wat we van stal kunnen halen is de handelsbezoeker.",
+    "tot": "toen Trump Groenland wilde innemen.",
+    "rond": "10:27"
+   }
+  },
+  {
+   "stem": "Boekestijn en De Wijk kwam gisteren op hetzelfde advies uit, met China in het vizier."
+  },
+  {
+   "fragment": {
+    "aflevering": 25880,
+    "van": "Nou en als je dat kunt gaan doen",
+    "tot": "Sneller dreigen, absoluut.",
+    "rond": "22:45"
+   }
+  },
+  {
+   "stem": "Nieuwsuur over iets wat je niet verwacht: de webcamfans van Nederland. De Rotterdamse haven zet zijn livebeelden vanaf de eerste januari uit, Rijkswaterstaat deed dat al, uit angst voor spionage. Wouter Slotboom over wie er meekijkt."
+  },
+  {
+   "fragment": {
+    "aflevering": 25887,
+    "van": "Het zou kunnen zijn als hier bijvoorbeeld een militaire colonna voorbij komt",
+    "tot": "naar camera's zitten kijken.",
+    "rond": "1:22"
+   }
+  },
+  {
+   "stem": "En trucker Tony Smits, die er al jaren naar kijkt."
+  },
+  {
+   "fragment": {
+    "aflevering": 25887,
+    "van": "Ja, ik kan het wel missen, maar ik vind het wel heel jammer.",
+    "tot": "je kan het zo gek maken als je zelf wil.",
+    "rond": "5:02"
+   }
+  },
+  {
+   "stem": "Dan Hongarije na Orbán. De anticorruptiedienst deed een opvallende ontdekking in een bos."
+  },
+  {
+   "fragment": {
+    "aflevering": 25887,
+    "van": "deed de Hongaarse anticorruptiedienst een opvallende ontdekking.",
+    "tot": "Een van Orbans ministers wordt gearresteerd.",
+    "rond": "13:21"
+   }
+  },
+  {
+   "stem": "En de Eindhovense influencer Adebayor. De president van Sierra Leone stelde voor hem te ruilen tegen Bolle Jos. Kort daarna belde de Nederlandse politie hem, zegt hij. De beloning voor Bolle Jos is intussen tienvoudigd, tot twee miljoen euro."
+  },
+  {
+   "fragment": {
+    "aflevering": 25887,
+    "van": "The Dutch police call me.",
+    "tot": "The police told you that? Yes.",
+    "rond": "8:04"
+   }
+  },
+  {
+   "stem": "Bureau Buitenland, wintertafel over Frankrijk en Duitsland. Parijs-correspondent Saskia Houttuin over de nieuwe ster van rechts, burgemeester David Lisnard, en zijn campagne."
+  },
+  {
+   "fragment": {
+    "aflevering": 25879,
+    "van": "Wat me meteen wel opviel is hoe sterk hij het doet op social media.",
+    "tot": "in een hypefase zitten.",
+    "rond": "21:27"
+   }
+  },
+  {
+   "stem": "Boekestijn en De Wijk, over de onderhandelingen over Oekraïne. Rob de Wijk heeft een mening over de Amerikaanse onderhandelaars Witkoff en Kushner."
+  },
+  {
+   "fragment": {
+    "aflevering": 25880,
+    "van": "Maar dat betekent eigenlijk dat je dus geen flikker aan die Amerikaanse onderhandelaars",
+    "tot": "die onderhalingen te moeten voeren.",
+    "rond": "5:18"
+   }
+  },
+  {
+   "stem": "Pauw en De Wit over Israël. Na rellen waarbij drieënveertig agenten gewond raakten, landde de nieuwe premier Eisenkot bij Trump. Amerikanist Koen Petersen over de wapendeal die daar speelt."
+  },
+  {
+   "fragment": {
+    "aflevering": 25888,
+    "van": "Sander noemt de wapenleveranties die nu ook weer zijn afgekondigd door Trump",
+    "tot": "toestemming gekregen om dat te doen.",
+    "rond": "41:03"
+   }
+  },
+  {
+   "stem": "Zelfde tafel. De eerste jaarwisseling met vuurwerkverbod. Brandwondenarts Annabel Snoeks ziet nu al dezelfde aantallen als vorig jaar."
+  },
+  {
+   "fragment": {
+    "aflevering": 25888,
+    "van": "Ja, ik moet zeggen, in het brandwondersmetrum in Beverwijk",
+    "tot": "Vorig jaar waren het er 1240.",
+    "rond": "20:51"
+   }
+  },
+  {
+   "stem": "Renze blikte terug op het politieke jaar. Aan tafel kwam een haartheorie over Dilan Yesilgöz voorbij."
+  },
+  {
+   "fragment": {
+    "aflevering": 25886,
+    "van": "Ik heb de indruk, maar ik heb niet alle beelden",
+    "tot": "Nee, ik moet het turfen.",
+    "rond": "19:28"
+   }
+  },
+  {
+   "stem": "Zelfde tafel. Voor Kamerleden op rechts zou een badge handig zijn."
+  },
+  {
+   "fragment": {
+    "aflevering": 25886,
+    "van": "Mona Keijzer verliet de BBB,",
+    "tot": "zijn er 49 zetels rechts van de VVD.",
+    "rond": "20:12"
+   }
+  },
+  {
+   "stem": "Sven op één. Aad de Groot van zorgverzekeraar DSW moest Sven één ding beloven."
+  },
+  {
+   "fragment": {
+    "aflevering": 25878,
+    "van": "Nee, want die vergelijkingswebsites,",
+    "tot": "Dat wil ik beloven.",
+    "rond": "1:26"
+   }
+  },
+  {
+   "stem": "Zelfde gesprek. In twee duizend achtentwintig komt de tranchering van het eigen risico. De Groot over wat dat met zorgmijding doet."
+  },
+  {
+   "fragment": {
+    "aflevering": 25878,
+    "van": "Nee, dat is één voordeel.",
+    "tot": "of moet ik het niet doen.",
+    "rond": "14:17"
+   }
+  },
+  {
+   "stem": "Om af te sluiten: de kerstfilms. Jan de Hoop deelde bij Renze zijn top drie. Op drie staat een Nederlandse film met Chantal Janzen."
+  },
+  {
+   "fragment": {
+    "aflevering": 25886,
+    "van": "Maar ik heb bij Chantal Jansen altijd een beetje het probleem",
+    "tot": "want je ziet alleen Chantal.",
+    "rond": "44:05"
+   }
+  },
+  {
+   "stem": "En op één: Arnold Schwarzenegger als kerstman."
+  },
+  {
+   "fragment": {
+    "aflevering": 25886,
+    "van": "Nou, die vond ik heel leuk.",
+    "tot": "Het wordt steeds beter.",
+    "rond": "46:09"
+   }
+  },
+  {
+   "stem": "Zo! Nu ben je helemaal bijgepraat en kan je geïnformeerd aan je dag gaan beginnen. Tot morgen!"
+  }
+ ]
 }
