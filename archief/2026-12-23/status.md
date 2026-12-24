@@ -7,3 +7,5 @@ Ontbrak om 5 uur: eva
 - Sprekerlabels: bij RENZE staan Bart Arens en Tom van 't Einde door elkaar; bij Pauw & De Wit staan Knoops, Dobbe, Belleman en Eijpe onder wisselende labels; bij Bureau Buitenland is Mark Middel (Polen) als "Thijs Broekkamp" gelabeld.
 - Nieuwsuur-reportage uit Kiev is grotendeels Oekraïens/Pools: niet in de podcast.
 - Concept eindigt op de momenten; Wekdienst-blok en slotzin volgen in deel 2. Titel in deel 2: "Donderdag 24 December (#11)". Uitzendingen van RENZE zijn de laatste voor de winterstop.
+
+Deel 2: Wekdienst van 24/12 stond er om 6:30 nog niet (nos.nl niet gevonden); blok weggelaten. Eva nog steeds niet in de bron.
