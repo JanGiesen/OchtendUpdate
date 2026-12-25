@@ -39,3 +39,6 @@ China Maxing: jongeren elders vinden China hip door de soft power van technologi
 - **Winterstop bij BNR**: de Boekestijn en De Wijk-heren weten nog niet wat ze de komende twee weken moeten doen ("TV kijken, GTA 6 spelen"). [Boekestijn en De Wijk, 0:42](https://traffic.omny.fm/d/clips/8257a063-6be9-42fa-b892-acd4013b1255/183dc0a5-9b77-48f3-9970-acef00cf8471/e99ce3fa-be05-4b26-80db-b52a00bcd6a7/audio.mp3?utm_source=Podcast&in_playlist=790dd6fa-cb55-4956-ba88-acef00cfc0f6#t=42)
 
 **Verder:** Niet aangetroffen: Eva, RENZE, Pauw & De Wit en Nieuwsuur (winterstop). Taal: geen fragmenten in een andere taal gebruikt.
+
+## Vandaag
+De NOS Wekdienst van vrijdag 25 december stond om 7 uur nog niet online; dit blok ontbreekt.
