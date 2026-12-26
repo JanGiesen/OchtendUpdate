@@ -29,8 +29,8 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 - Programma's: de zes talkshows, Nieuwsuur, **Bureau Buitenland** en **Boekestijn en De Wijk** (zie `programmas` in de voorkeuren; geef ze mee met `--programmas`). Met het Oog op Morgen zit niet in de bron en doet niet mee.
 - **Taal**: Jan verstaat alleen **Nederlands, Engels en een beetje Duits**. Neem geen fragmenten op in een andere taal (Oekraïens, Russisch, Arabisch, Frans, …), en ook geen fragmenten waarin een tolk of vertaalde voice-over over een andere taal heen praat: het origineel is dan vaak goed te horen (zo kwam er eens Poetin via zijn tolk door). Het transcript laat dan vaak alleen de vertaling zien, dus let op wie er spreekt. Duits alleen kort en goed verstaanbaar. `controleer` geeft `LET OP` bij een andere taal en een `OPMERKING` bij Engels: check dan of de spreker zelf Engels spreekt; een opmerking hoeft niet weg als dat zo is.
 - Inhoud: de belangrijkste momenten; extra aandacht voor **tv en media, tech en AI**; **geen sport** (een moment dat iedereen gezien heeft mag wel).
-- Stem: **Azure, `nl-NL-MaartenNeural`**, regio `swedencentral` (gratis F0, 500k tekens/maand; een aflevering ≈ 1.700). Alleen standaard neurale stemmen vallen onder F0, niet de MAI-/HD-stemmen.
-- ElevenLabs (gratis plan) werkt niet voor de podcast: bibliotheekstemmen en muziek mogen daar niet via de API.
+- Stem: **ElevenLabs** (voice-id in `stemmen.elevenlabs` in de voorkeuren, nu "Michael", Nederlands, bedoeld voor podcast/nieuws; secret `ELEVENLABS_API_KEY`) met **automatische terugval op Azure** (`nl-NL-MaartenNeural`, regio `swedencentral`, gratis F0, 500k tekens/maand; een aflevering ≈ 1.700 tekens). Vóór de montage kijkt `maak_podcast.py` hoeveel ElevenLabs-tegoed er is; te weinig of geen sleutel: de hele aflevering gaat met Azure (zo wisselt de stem niet halverwege). Valt ElevenLabs tóch weg tijdens het inspreken, dan gaat de rest met Azure en staat er een `LET OP` in de log. Alleen standaard neurale Azure-stemmen vallen onder F0, niet de MAI-/HD-stemmen.
+- Let op ElevenLabs: bibliotheekstemmen via de API vragen een betaald abonnement; op het gratis plan weigert de API ze en valt de aflevering terug op Azure. Muziek via de API mag op het gratis plan ook niet.
 - Lengte: richtlengte 10–12 minuten; **mag tot 20** als er sterke onderwerpen zijn. Sterke onderwerpen krijgen ruimte (meer en langere fragmenten, tot 120 seconden per fragment, niet meer praatjes); kleine momenten blijven kort.
 
 ## Opbouw van een aflevering
@@ -134,6 +134,7 @@ maakt dan een issue. Overnemen (alleen als Jan erom vraagt):
 
 - `maak_podcast.py`: `MAX_FRAGMENT_S` is 120 (origineel 75), zodat sterke fragmenten langer mogen.
 
+- `maak_podcast.py`: stemdienst met terugval (`dienst`, `dienst_terugval`, `stemmen` in de voorkeuren, of `--terugval`); `kies_stemdienst` controleert het ElevenLabs-tegoed vooraf.
 - `maak_podcast.py`: stemdienst **azure** erbij (`--dienst azure`, sleutel via `sleutel --dienst azure`, regio uit `azure_regio` in de voorkeuren of `AZURE_SPEECH_REGION`).
 - `maak_podcast.py`: opgehaalde uitzendingen worden 3 dagen bewaard in `$TALKSHOW_MAP/uitzendingen/`.
 - `tools/haal_uitzendingen.py`: haalt uitzendingen in stukken op (hervat, behalve bij uitgevers met wisselende reclame).
