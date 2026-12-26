@@ -31,7 +31,7 @@ Communiceer met Jan in het Nederlands, kort en informeel.
 - Inhoud: de belangrijkste momenten; extra aandacht voor **tv en media, tech en AI**; **geen sport** (een moment dat iedereen gezien heeft mag wel).
 - Stem: **Azure, `nl-NL-MaartenNeural`**, regio `swedencentral` (gratis F0, 500k tekens/maand; een aflevering ≈ 1.700). Alleen standaard neurale stemmen vallen onder F0, niet de MAI-/HD-stemmen.
 - ElevenLabs (gratis plan) werkt niet voor de podcast: bibliotheekstemmen en muziek mogen daar niet via de API.
-- Lengte: richtlengte 10–12 minuten; **mag tot 15** als er genoeg sterke fragmenten zijn (meer fragmenten, niet meer praatjes).
+- Lengte: richtlengte 10–12 minuten; **mag tot 20** als er sterke onderwerpen zijn. Sterke onderwerpen krijgen ruimte (meer en langere fragmenten, tot 120 seconden per fragment, niet meer praatjes); kleine momenten blijven kort.
 
 ## Opbouw van een aflevering
 
@@ -131,6 +131,8 @@ maakt dan een issue. Overnemen (alleen als Jan erom vraagt):
 3. Zet de nieuwe commit en datum in `config/upstream.json`, commit, push, en sluit het issue met een korte uitleg.
 
 ## Aanpassingen aan de skill t.o.v. het origineel
+
+- `maak_podcast.py`: `MAX_FRAGMENT_S` is 120 (origineel 75), zodat sterke fragmenten langer mogen.
 
 - `maak_podcast.py`: stemdienst **azure** erbij (`--dienst azure`, sleutel via `sleutel --dienst azure`, regio uit `azure_regio` in de voorkeuren of `AZURE_SPEECH_REGION`).
 - `maak_podcast.py`: opgehaalde uitzendingen worden 3 dagen bewaard in `$TALKSHOW_MAP/uitzendingen/`.

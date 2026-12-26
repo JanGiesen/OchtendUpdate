@@ -283,8 +283,8 @@ wel in de briefing.
 
 - is iets om te **horen**: een stellige uitspraak, een botsing, een grap, een stilte, emotie. Wat
   alleen informatie is, vertelt de stem sneller.
-- duurt 10 tot 45 seconden; een woordenwisseling mag langer, want die leeft van het heen-en-weer (het
-  script weigert boven de 75; knip dan in tweeën met één zin van de stem ertussen).
+- duurt 10 tot 45 seconden; een woordenwisseling of een sterk moment mag langer (tot ±2 minuten, alleen de sterkste), want die leeft van het heen-en-weer (het
+  script weigert boven de 120; knip dan in tweeën met één zin van de stem ertussen).
 - begint aan het begin van een zin en eindigt op een punt. Bij een moment hoort de aanloop erbij: de
   vraag vóór het antwoord, de zin vóór de lach.
 - knipt niemand zo af dat de strekking verandert. Zit het voorbehoud in de zin erna, neem die dan mee
