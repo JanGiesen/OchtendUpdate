@@ -19,10 +19,10 @@
     "boekestijn-de-wijk"
   ],
   "podcast": "vragen",
-  "dienst": "azure",
+  "dienst": "elevenlabs",
   "minuten": 12,
   "stem": "nl-NL-MaartenNeural",
-  "stem_naam": "Maarten (Azure)",
+  "stem_naam": "Michael (ElevenLabs), terugval Maarten (Azure)",
   "azure_regio": "swedencentral",
   "podcastnaam": "OchtendUpdate",
   "begroeting": "Goedemorgen Jan!",
@@ -33,5 +33,10 @@
     "Engels",
     "Duits (een beetje)"
   ],
-  "aftiteling": false
+  "aftiteling": false,
+  "dienst_terugval": "azure",
+  "stemmen": {
+    "elevenlabs": "Aico6p59z1ke7BHtqmOH",
+    "azure": "nl-NL-MaartenNeural"
+  }
 }
