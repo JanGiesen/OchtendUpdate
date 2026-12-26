@@ -22,7 +22,7 @@
   "dienst": "elevenlabs",
   "minuten": 12,
   "stem": "nl-NL-MaartenNeural",
-  "stem_naam": "Michael (ElevenLabs), terugval Maarten (Azure)",
+  "stem_naam": "OchtendUpdate-stem (ElevenLabs), terugval Maarten (Azure)",
   "azure_regio": "swedencentral",
   "podcastnaam": "OchtendUpdate",
   "begroeting": "Goedemorgen Jan!",
@@ -36,7 +36,7 @@
   "aftiteling": false,
   "dienst_terugval": "azure",
   "stemmen": {
-    "elevenlabs": "Aico6p59z1ke7BHtqmOH",
+    "elevenlabs": "01GfdgyueARFu0zag7ID",
     "azure": "nl-NL-MaartenNeural"
   }
 }
