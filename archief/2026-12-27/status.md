@@ -6,3 +6,5 @@ Ontbrak om 5 uur: eva, renze, pauw-de-wit, sven-op-1, buitenhof, wnl-op-zondag, 
 - Korter dan de richtlengte omdat er maar één uitzending was.
 - Oekraïense fragmenten bewust weggelaten (taal).
 - Titel in deel 2: "Maandag 28 December (#14)".
+
+Deel 2 (± 6:30): Wekdienst 28/12 nog niet beschikbaar, aflevering zonder Vandaag-blok. Titel Maandag 28 December (#14).

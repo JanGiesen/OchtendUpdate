@@ -32,7 +32,7 @@ Computertaalkundig onderzoek van Edward III (1596) wijst op Shakespeare én Chri
 - Het Nieuwsuur-script labelt de gastheer als Jeroen Wollaars; namen bij de beurten zijn op stemgeluid bepaald en kunnen afwijken.
 
 ## Vandaag
-(volgt in deel 2)
+(NOS Wekdienst van 28/12 was om 6:30 nog niet beschikbaar; blok weggelaten.)
 
 **Verder:** geen andere programma's in de bron gisteren (winterstop).
 
