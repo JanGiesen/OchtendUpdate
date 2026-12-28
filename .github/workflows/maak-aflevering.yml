@@ -1,8 +1,9 @@
 name: Maak aflevering
 
 # Draait zodra er een nieuw draaiboek in archief/ staat (de dagelijkse Claude-taak zet dat daar neer),
-# of met de hand voor een gekozen dag. Spreekt de tekst in met Azure, monteert de podcast en zet hem op
-# gh-pages in de feed. De Azure-sleutel staat als secret AZURE_SPEECH_KEY in de repo-instellingen.
+# of met de hand voor een gekozen dag. Spreekt de tekst in, monteert de podcast en zet hem op
+# gh-pages in de feed. Eerst met ElevenLabs (secret ELEVENLABS_API_KEY); is het tegoed op of ontbreekt de
+# sleutel, dan met Azure (secret AZURE_SPEECH_KEY).
 
 on:
   push:
@@ -66,6 +67,7 @@ jobs:
         env:
           TALKSHOW_MAP: ${{ github.workspace }}/config
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           cd "archief/${{ steps.dag.outputs.dag }}"
           python3 -I ../../skill/scripts/maak_podcast.py maak draaiboek.json -o "$RUNNER_TEMP/podcast.mp3" 2>&1 | tee "$RUNNER_TEMP/maak.log"

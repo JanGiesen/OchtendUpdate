@@ -398,7 +398,11 @@ def roep(dienst: str, pad: str, body: dict | None = None, sleutel_: str | None =
             return None
         stop(fout)
     except urllib.error.URLError as e:
-        stop(f"{DIENSTEN[dienst]['naam']} is niet bereikbaar: {e}")
+        fout = f"{DIENSTEN[dienst]['naam']} is niet bereikbaar: {e}"
+        if zacht:
+            print(fout, file=sys.stderr)
+            return None
+        stop(fout)
 
 
 def azure_regio() -> str:
@@ -457,6 +461,39 @@ def kies_dienst(*wensen: str | None) -> str:
     return d
 
 
+class Terugval(Exception):
+    """De gekozen stemdienst geeft geen geluid meer; de montage schakelt over op de terugvaldienst."""
+
+
+def elevenlabs_tegoed() -> int | None:
+    """Aantal tekens dat het ElevenLabs-abonnement nog heeft, of None als dat niet te zien is."""
+    k = bewaarde("elevenlabs")
+    if not k:
+        return None
+    req = urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": k})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            sub = json.loads(r.read())
+        return int(sub["character_limit"]) - int(sub["character_count"])
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def kies_stemdienst(dienst: str, terugval: str | None, tekens: int) -> tuple[str, str | None]:
+    """Kiest vóór de montage één dienst voor de hele aflevering, zodat er niet halverwege van stem wisselt.
+    Geeft (dienst, waarschuwing). Is er geen sleutel of te weinig tegoed voor de dienst, dan wordt het de terugval."""
+    if not terugval or terugval == dienst:
+        return dienst, None
+    if not bewaarde(dienst):
+        return terugval, f"geen sleutel voor {DIENSTEN[dienst]['naam']}: stem van {DIENSTEN[terugval]['naam']} gebruikt"
+    if dienst == "elevenlabs":
+        over = elevenlabs_tegoed()
+        if over is not None and over < tekens * 1.05:
+            return terugval, (f"ElevenLabs-tegoed is bijna op ({over} tekens over, ± {tekens} nodig): "
+                              f"stem van {DIENSTEN[terugval]['naam']} gebruikt")
+    return dienst, None
+
+
 def spreek(tekst: str, dienst: str, stem: str | None, proef: bool, uit: Path, werk: Path, nr: int, tempo: float = TEMPO) -> None:
     rest = tempo  # wat de dienst niet zelf versnelt, doet ffmpeg (zonder de toonhoogte te veranderen)
     ruw = werk / f"stem-{nr}.{'aiff' if proef else 'mp3'}"
@@ -475,9 +512,12 @@ def spreek(tekst: str, dienst: str, stem: str | None, proef: bool, uit: Path, we
         if dienst == "elevenlabs":
             rest = tempo / min(max(tempo, 0.7), 1.2)
     elif dienst == "elevenlabs":
-        ruw.write_bytes(roep(dienst, f"/v1/text-to-speech/{stem}?output_format=mp3_44100_128",
-                             {"text": tekst, "model_id": DIENSTEN[dienst]["model"],
-                              "voice_settings": {"speed": round(min(max(tempo, 0.7), 1.2), 2)}}))
+        geluid = roep(dienst, f"/v1/text-to-speech/{stem}?output_format=mp3_44100_128",
+                      {"text": tekst, "model_id": DIENSTEN[dienst]["model"],
+                       "voice_settings": {"speed": round(min(max(tempo, 0.7), 1.2), 2)}}, zacht=True)
+        if geluid is None:
+            raise Terugval("ElevenLabs gaf geen geluid (tegoed op of storing)")
+        ruw.write_bytes(geluid)
         rest = tempo / min(max(tempo, 0.7), 1.2)
     elif dienst == "azure":
         from xml.sax.saxutils import escape as xml_escape
@@ -745,16 +785,33 @@ def cmd_maak(args) -> None:
     d = lees(args.draaiboek)
     vk = voorkeuren()
     dienst = kies_dienst(args.dienst, d.get("dienst"), vk.get("dienst"))
-    stem = args.stem or d.get("stem") or vk.get("stem")
+    terugval = args.terugval or d.get("dienst_terugval") or vk.get("dienst_terugval")
+    stemmen = {**(vk.get("stemmen") or {}), **(d.get("stemmen") or {})}  # per dienst: {"elevenlabs": "<voice_id>", ...}
+
+    gekozen = dienst
+
+    def stem_van(dienst_: str) -> str | None:
+        if args.stem and dienst_ == gekozen:
+            return args.stem
+        # Oude voorkeuren hebben één "stem": die hoort bij Azure.
+        return stemmen.get(dienst_) or ((d.get("stem") or vk.get("stem")) if dienst_ == "azure" else None)
+
     tempo = float(args.tempo or d.get("tempo") or vk.get("tempo") or TEMPO)
     bedbron = kies_bedje(False if args.zonder_bedje else None, args.bedje, d.get("bedje"), vk.get("bedje"))
+    delen = opgezocht(d)
+    waarschuwingen = ongenoemd(delen) + [w for w in andere_taal(delen) if not w.startswith("~")]
+    if terugval and not args.proef:
+        tekens = sum(len(x["tekst"]) for x in delen if x["soort"] == "stem")
+        dienst, w = kies_stemdienst(dienst, terugval, tekens)
+        if w:
+            waarschuwingen.append(w)
+            print(f"LET OP: {w}", file=sys.stderr)
+    stem = stem_van(dienst)
     if not args.proef:
         sleutel(dienst)  # vóór het werk begint, niet halverwege; vraagt erom als er een toetsenbord is
         if not stem:
             stop(f"geen stem gekozen. Bekijk ze met `maak_podcast.py stemmen --dienst {dienst}` en geef er een mee "
                  "met --stem, in het draaiboek of in de voorkeuren.")
-    delen = opgezocht(d)
-    waarschuwingen = ongenoemd(delen) + [w for w in andere_taal(delen) if not w.startswith("~")]
     delen = met_aftiteling(d, delen)
     overzicht(delen)
     uit = Path(args.uit).expanduser()
@@ -786,7 +843,18 @@ def cmd_maak(args) -> None:
             if x["soort"] == "stem":
                 print(f"  stem {nr} …", file=sys.stderr)
                 kaal_wav = werk / f"stem-{nr:03}.wav"
-                spreek(x["tekst"], dienst, stem, args.proef, kaal_wav if bed else wav, werk, nr, tempo)
+                try:
+                    spreek(x["tekst"], dienst, stem, args.proef, kaal_wav if bed else wav, werk, nr, tempo)
+                except Terugval as e:
+                    if not terugval or terugval == dienst:
+                        stop(str(e))
+                    w = f"{e}: vanaf deel {nr} de stem van {DIENSTEN[terugval]['naam']} (daarvoor nog {DIENSTEN[dienst]['naam']})"
+                    waarschuwingen.append(w)
+                    print(f"LET OP: {w}", file=sys.stderr)
+                    dienst = terugval
+                    stem = stem_van(dienst)
+                    sleutel(dienst)
+                    spreek(x["tekst"], dienst, stem, args.proef, kaal_wav if bed else wav, werk, nr, tempo)
                 if bed:
                     bed.onder(kaal_wav, wav, eerste=nr == 1, laatste=nr == len(delen))
             elif x["soort"] == "geluid":
@@ -895,6 +963,7 @@ def main() -> None:
     p.add_argument("draaiboek")
     p.set_defaults(f=cmd_controleer)
     p = sub.add_parser("maak", parents=[dienst], help="monteer de podcast")
+    p.add_argument("--terugval", choices=list(DIENSTEN), help="stemdienst voor als de eerste geen tegoed of sleutel heeft")
     p.add_argument("draaiboek")
     p.add_argument("-o", "--uit", required=True, help="het mp3-bestand")
     p.add_argument("--stem", help="voice_id van ElevenLabs, of de naam van een OpenAI-stem")
