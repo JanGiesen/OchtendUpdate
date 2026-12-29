@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - uses: actions/checkout@v4
         with:
@@ -49,7 +49,13 @@ jobs:
           if [ -n "${{ github.event.inputs.datum }}" ]; then
             DAG="${{ github.event.inputs.datum }}"
           else
-            DAG=$(git diff --name-only HEAD~1 HEAD -- 'archief/*/draaiboek.json' | head -1 | cut -d/ -f2)
+            # Kijk naar de hele push (alle commits), niet alleen de laatste: draaiboek en status
+            # kunnen in twee commits tegelijk gepusht worden.
+            VOOR="${{ github.event.before }}"
+            if [ -z "$VOOR" ] || [ "${VOOR//0/}" = "" ] || ! git cat-file -e "$VOOR^{commit}" 2>/dev/null; then
+              VOOR="HEAD~1"
+            fi
+            DAG=$(git diff --name-only --diff-filter=AM "$VOOR" HEAD -- 'archief/*/draaiboek.json' | tail -1 | cut -d/ -f2)
           fi
           test -f "archief/$DAG/draaiboek.json" || { echo "geen draaiboek voor '$DAG'"; exit 1; }
           echo "dag=$DAG" >> "$GITHUB_OUTPUT"
