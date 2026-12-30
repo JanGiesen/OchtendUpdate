@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbeccd">
+<title>OchtendUpdate</title>
+<link rel="icon" href="cover.jpg">
+<link rel="alternate" type="application/rss+xml" title="OchtendUpdate" href="feed.xml">
+<style>
+:root{--room:#fdf4e3;--zon:#f2c466;--zon-d:#e6a93a;--nacht:#1f3048;--lei:#4a5b73;--lucht:#dde9f0;--lijn:rgba(31,48,72,.12)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Avenir Next",Montserrat,"Segoe UI",system-ui,sans-serif;color:var(--nacht);line-height:1.55;min-height:100vh;
+ background:radial-gradient(1200px 600px at 0% 0%,#fbe3bd 0,transparent 60%),radial-gradient(900px 500px at 100% 0%,var(--lucht) 0,transparent 60%),linear-gradient(var(--room),#fff9ee 60%);
+ background-attachment:fixed;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 28px;text-align:center}
+.cover{width:min(220px,52vw);aspect-ratio:1;border-radius:26px;box-shadow:0 18px 50px rgba(230,169,58,.35),0 2px 8px rgba(31,48,72,.1);display:block;margin:0 auto 26px}
+h1{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(28px,6vw,40px);line-height:1.1}
+h1 b{display:block;font-weight:500;letter-spacing:.3em;font-size:.62em;color:var(--lei);margin-top:6px}
+.sub{color:var(--lei);max-width:30rem;margin:18px auto 0;font-size:16px}
+.acties{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.knop{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;text-decoration:none;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,box-shadow .15s}
+.knop:hover{transform:translateY(-1px)}
+.knop.zon{background:var(--zon);color:var(--nacht);box-shadow:0 6px 18px rgba(230,169,58,.4)}
+.knop.licht{background:rgba(255,255,255,.7);color:var(--nacht);box-shadow:inset 0 0 0 1px var(--lijn)}
+h2{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--lei);margin:34px 0 14px}
+.kaart{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border-radius:22px;box-shadow:0 1px 0 var(--lijn),0 12px 34px rgba(31,48,72,.07);overflow:hidden;margin-bottom:14px}
+.kop{display:flex;gap:16px;align-items:center;padding:16px 18px}
+.speel{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--zon);color:var(--nacht);cursor:pointer;display:grid;place-items:center;box-shadow:0 5px 14px rgba(230,169,58,.45);transition:transform .15s}
+.speel:hover{transform:scale(1.06)}
+.speel svg{width:22px;height:22px;fill:currentColor}
+.speel .pauze{display:none}
+.kaart.aan .speel .pauze{display:block}.kaart.aan .speel .play{display:none}
+.kaart.aan{box-shadow:0 0 0 2px var(--zon),0 14px 38px rgba(230,169,58,.25)}
+.tekst{min-width:0;flex:1}
+.titel{font-weight:600;font-size:18px;line-height:1.25}
+.meta{font-size:13px;color:var(--lei);margin-top:2px}
+.nieuw{display:inline-block;background:var(--nacht);color:var(--room);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-right:8px;vertical-align:2px}
+.balk{height:4px;background:var(--lijn);margin:0 18px 14px;border-radius:2px;overflow:hidden;display:none}
+.kaart.bezig .balk{display:block}
+.balk i{display:block;height:100%;width:0;background:var(--zon-d)}
+details{border-top:1px solid var(--lijn)}
+summary{cursor:pointer;list-style:none;padding:12px 18px;font-size:13px;font-weight:600;color:var(--lei);letter-spacing:.04em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" \25BE"}
+details[open] summary::after{content:" \25B4"}
+.notities{padding:0 18px 18px;font-size:15px}
+.notities p{margin:8px 0}.notities ul{margin:6px 0 6px 18px}.notities li{margin:6px 0}
+.notities h3,.notities h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lei);margin:18px 0 4px}
+.notities a{color:#9a6410;text-underline-offset:2px}
+footer{text-align:center;color:var(--lei);font-size:13px;padding:30px 0 10px}
+#speler{position:fixed;left:0;right:0;bottom:0;z-index:5;transform:translateY(110%);transition:transform .35s;padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+#speler.zichtbaar{transform:none}
+.balkbinnen{max-width:760px;margin:0 auto;background:rgba(31,48,72,.96);color:var(--room);border-radius:22px;padding:12px 16px;box-shadow:0 14px 44px rgba(31,48,72,.35);backdrop-filter:blur(10px)}
+.rij{display:flex;align-items:center;gap:10px}
+.rij .t{flex:1;min-width:0;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{background:none;border:0;color:inherit;cursor:pointer;font:inherit;font-size:12px;font-weight:600;padding:6px 8px;border-radius:10px;opacity:.9}
+.ib:hover{background:rgba(255,255,255,.12)}
+.ib.groot{width:44px;height:44px;border-radius:50%;background:var(--zon);color:var(--nacht);display:grid;place-items:center;padding:0}
+.ib.groot svg{width:20px;height:20px;fill:currentColor}
+.ib.groot .pauze{display:none}.spelend .ib.groot .pauze{display:block}.spelend .ib.groot .play{display:none}
+.zoek{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums;opacity:.9}
+input[type=range]{flex:1;accent-color:var(--zon);height:4px}
+.leeg{padding:30px;text-align:center;color:var(--lei)}
+@media(max-width:480px){.kop{padding:14px}.titel{font-size:16px}header{padding-top:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <img class="cover" src="cover.jpg" alt="OchtendUpdate: een opkomende zon" width="220" height="220">
+ <h1>Ochtend<b>Update</b></h1>
+ <p class="sub">De belangrijkste momenten uit de talkshows en Nieuwsuur van gisteren, in een kwartiertje voor bij de koffie.</p>
+ <div class="acties">
+  <button class="knop zon" id="afspelen"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Speel de nieuwste</button>
+  <a class="knop licht" id="overcast" href="#">Open in Overcast</a>
+  <button class="knop licht" id="kopieer">Kopieer feed-adres</button>
+ </div>
+</header>
+<main>
+ <h2>Afleveringen</h2>
+ <div id="lijst"><div class="leeg">Afleveringen laden...</div></div>
+</main>
+<footer>Persoonlijke podcast, alleen voor eigen gebruik. De fragmenten zijn van de genoemde omroepen. Weer: Open-Meteo.com.<br>De laatste zeven afleveringen blijven online.</footer>
+</div>
+
+<div id="speler" aria-label="Speler">
+ <div class="balkbinnen">
+  <div class="rij">
+   <button class="ib" id="terug" aria-label="15 seconden terug">-15</button>
+   <button class="ib groot" id="pp" aria-label="Afspelen of pauzeren"><svg class="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pauze" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+   <button class="ib" id="vooruit" aria-label="30 seconden vooruit">+30</button>
+   <div class="t" id="nu"></div>
+   <button class="ib" id="tempo" aria-label="Afspeelsnelheid">1x</button>
+  </div>
+  <div class="zoek"><span id="pos">0:00</span><input type="range" id="zoeker" min="0" max="1000" value="0" aria-label="Positie"><span id="tot">0:00</span></div>
+ </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+(function(){
+"use strict";
+var BASIS=location.origin+location.pathname.replace(/[^\/]*$/,"");
+var FEED=BASIS+"feed.xml";
+var audio=document.getElementById("audio"),lijst=[],huidig=null,kaarten={};
+var $=function(i){return document.getElementById(i)};
+var tempos=[1,1.25,1.5,1.75,2,0.85],tempoI=0;
+function fmt(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s/60)%60,r=s%60;
+ return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(r).padStart(2,"0")}
+function bewaar(){if(huidig)try{localStorage.setItem("ou-"+huidig.datum,String(audio.currentTime))}catch(e){}}
+function lees(d){try{return parseFloat(localStorage.getItem("ou-"+d))||0}catch(e){return 0}}
+function laad(x,start){
+ bewaar();huidig=x;audio.src="afleveringen/"+x.bestand;
+ audio.currentTime=0;var s=start!=null?start:lees(x.datum);
+ if(s>5&&s<x.duur-20)audio.addEventListener("loadedmetadata",function f(){audio.currentTime=s;audio.removeEventListener("loadedmetadata",f)});
+ $("nu").textContent=x.titel;$("speler").classList.add("zichtbaar");
+ if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:x.titel,artist:"OchtendUpdate",album:"OchtendUpdate",artwork:[{src:BASIS+"cover.jpg",sizes:"1024x1024",type:"image/jpeg"}]})}
+ markeer();
+}
+function speel(x){
+ if(huidig&&huidig.datum===x.datum){audio[audio.paused?"play":"pause"]();return}
+ laad(x);audio.playbackRate=tempos[tempoI];audio.play()
+}
+function markeer(){
+ Object.keys(kaarten).forEach(function(d){var k=kaarten[d],actief=huidig&&huidig.datum===d;
+  k.classList.toggle("bezig",!!actief);k.classList.toggle("aan",!!actief&&!audio.paused)})
+ $("speler").classList.toggle("spelend",!audio.paused)
+}
+function voortgang(){
+ var d=audio.duration||(huidig&&huidig.duur)||0,p=audio.currentTime||0;
+ $("pos").textContent=fmt(p);$("tot").textContent=fmt(d);
+ if(!zoekend)$("zoeker").value=d?Math.round(p/d*1000):0;
+ if(huidig&&kaarten[huidig.datum]){kaarten[huidig.datum].querySelector(".balk i").style.width=(d?p/d*100:0)+"%"}
+}
+var zoekend=false,laatsteBewaard=0;
+$("zoeker").addEventListener("input",function(){zoekend=true;var d=audio.duration||huidig.duur;$("pos").textContent=fmt(this.value/1000*d)});
+$("zoeker").addEventListener("change",function(){var d=audio.duration||huidig.duur;audio.currentTime=this.value/1000*d;zoekend=false});
+audio.addEventListener("timeupdate",function(){voortgang();if(Date.now()-laatsteBewaard>3000){laatsteBewaard=Date.now();bewaar()}});
+["play","pause","ended"].forEach(function(e){audio.addEventListener(e,markeer)});
+audio.addEventListener("ended",function(){try{localStorage.removeItem("ou-"+huidig.datum)}catch(e){}
+ var i=lijst.indexOf(huidig);if(i<lijst.length-1){var v=lijst[i+1];laad(v,0);audio.play()}});
+$("pp").addEventListener("click",function(){if(huidig)audio[audio.paused?"play":"pause"]()});
+$("terug").addEventListener("click",function(){audio.currentTime=Math.max(0,audio.currentTime-15)});
+$("vooruit").addEventListener("click",function(){audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+30)});
+$("tempo").addEventListener("click",function(){tempoI=(tempoI+1)%tempos.length;audio.playbackRate=tempos[tempoI];this.textContent=tempos[tempoI]+"x"});
+document.addEventListener("keydown",function(e){if(!huidig||/INPUT|TEXTAREA|SUMMARY/.test(e.target.tagName)&&e.key===" ")return;
+ if(e.key===" "&&e.target===document.body){e.preventDefault();audio[audio.paused?"play":"pause"]()}
+ if(e.key==="ArrowLeft"&&e.target===document.body)audio.currentTime-=15;if(e.key==="ArrowRight"&&e.target===document.body)audio.currentTime+=30});
+if("mediaSession" in navigator){var ms=navigator.mediaSession;
+ ms.setActionHandler("play",function(){audio.play()});ms.setActionHandler("pause",function(){audio.pause()});
+ ms.setActionHandler("seekbackward",function(){audio.currentTime-=15});ms.setActionHandler("seekforward",function(){audio.currentTime+=30})}
+window.addEventListener("pagehide",bewaar);
+
+$("kopieer").addEventListener("click",function(){var b=this;
+ (navigator.clipboard?navigator.clipboard.writeText(FEED):Promise.reject()).then(function(){b.textContent="Gekopieerd!"},function(){prompt("Feed-adres",FEED)});
+ setTimeout(function(){b.textContent="Kopieer feed-adres"},1800)});
+$("overcast").href="overcast://x-callback-url/add?url="+encodeURIComponent(FEED);
+$("afspelen").addEventListener("click",function(){if(lijst[0])speel(lijst[0])});
+
+function maakKaart(x,i){
+ var k=document.createElement("article");k.className="kaart";
+ var datum=new Date(x.uitgebracht);
+ k.innerHTML='<div class="kop"><button class="speel" aria-label="Speel '+x.titel.replace(/"/g,"")+'"><svg class="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pauze" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><div class="tekst"><div class="titel"></div><div class="meta"></div></div></div><div class="balk"><i></i></div>';
+ var t=k.querySelector(".titel");if(i===0){var n=document.createElement("span");n.className="nieuw";n.textContent="Nieuw";t.appendChild(n)}
+ t.appendChild(document.createTextNode(x.titel));
+ k.querySelector(".meta").textContent=Math.round(x.duur/60)+" min \u00B7 "+(x.bytes/1048576).toFixed(1).replace(".",",")+" MB";
+ k.querySelector(".speel").addEventListener("click",function(){speel(x)});
+ if(x.notities_html){var d=document.createElement("details");
+  d.innerHTML='<summary>Wat zit erin</summary><div class="notities"></div>';
+  d.querySelector(".notities").innerHTML=x.notities_html;
+  d.querySelectorAll("a").forEach(function(a){a.target="_blank";a.rel="noopener"});
+  k.appendChild(d)}
+ kaarten[x.datum]=k;return k}
+
+fetch("afleveringen.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
+ lijst=d;var c=$("lijst");c.textContent="";
+ d.forEach(function(x,i){c.appendChild(maakKaart(x,i))});
+ if(d[0]&&lees(d[0].datum)>5){laad(d[0]);voortgang()}
+}).catch(function(){$("lijst").innerHTML='<div class="leeg">De afleveringen konden niet worden geladen. Probeer het zo nog eens.</div>'});
+})();
+</script>
+</body>
+</html>

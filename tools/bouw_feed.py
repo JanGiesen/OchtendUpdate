@@ -135,12 +135,11 @@ def main() -> None:
 </rss>
 """
     (HIER / "feed.xml").write_text(feed, encoding="utf-8")
-    regels = "\n".join(f'<li><a href="afleveringen/{x["bestand"]}">{html.escape(x["titel"])}</a></li>' for x in lijst)
-    (HIER / "index.html").write_text(f"""<!doctype html><html lang="nl"><meta charset="utf-8">
-<meta name="robots" content="noindex"><title>{NAAM}</title>
-<body style="font-family:system-ui;max-width:40rem;margin:3rem auto;padding:0 1rem">
-<h1>{NAAM}</h1><p>Persoonlijke podcast. Abonneren: <code>{BASIS}/feed.xml</code></p><ul>{regels}</ul></body></html>
-""", encoding="utf-8")
+    # De pagina haalt afleveringen.json zelf op; de shownotes gaan als kant-en-klare html mee.
+    for x in lijst:
+        x["notities_html"] = md_naar_html(x["notities"])
+    lijst_pad.write_text(json.dumps(lijst, ensure_ascii=False, indent=1), encoding="utf-8")
+    shutil.copyfile(TOOLS / "index_template.html", HIER / "index.html")
     print(f"{len(lijst)} afleveringen in de feed; nieuwste: {nieuw['titel']} ({nieuw['duur'] // 60} min)")
 
 
