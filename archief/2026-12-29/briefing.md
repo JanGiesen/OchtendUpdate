@@ -50,3 +50,6 @@ Nieuwsuur
 **Let op:** alles is automatisch uitgeschreven en kan fouten bevatten; beluister het fragment voor je iets aanhaalt.
 
 **Bronnen:** Nieuwsuur, NOS/NTR, 29 december 2026; Bureau Buitenland, NPO Radio 1/VPRO, 29 december 2026; Sven op 1, NPO Radio 1/WNL, 29 december 2026.
+
+## Vandaag
+NOS Wekdienst 30/12 niet beschikbaar om 6:45; blok weggelaten.
