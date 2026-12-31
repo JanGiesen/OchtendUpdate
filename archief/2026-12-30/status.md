@@ -1,0 +1,1 @@
+Vroege dienst: aflevering om ±2:30 gemaakt (#17). In de bron: Nieuwsuur, Bureau Buitenland, Sven op 1. Ontbrak: eva, renze, pauw-de-wit, buitenhof, wnl-op-zondag, boekestijn-de-wijk (winterstop). Geen Wekdienst-blok (vroege dienst).
