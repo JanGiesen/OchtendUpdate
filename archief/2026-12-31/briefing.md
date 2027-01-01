@@ -32,3 +32,6 @@ Sven op 1
 **Let op:** transcripten zijn automatisch uitgeschreven; naluisteren is nodig voor wie iets wil aanhalen.
 
 **Bronnen:** Bureau Buitenland, NPO Radio 1 / VPRO, 31 december 2026. Sven op 1, NPO Radio 1 / WNL, 31 december 2026.
+
+## Vandaag
+De Wekdienst van 1 januari was om 7 uur nog niet verschenen; dit blok ontbreekt.
