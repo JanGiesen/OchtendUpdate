@@ -38,19 +38,5 @@
   "stemmen": {
     "elevenlabs": "01GfdgyueARFu0zag7ID",
     "azure": "nl-NL-MaartenNeural"
-  },
-  "bijzondere_dagen": {
-    "feestdagen": [
-      "1e kerstdag 25-12",
-      "2e kerstdag 26-12",
-      "oudejaarsdag 31-12",
-      "nieuwjaarsdag 01-01",
-      "Pasen",
-      "Koningsdag 27-04"
-    ],
-    "verjaardagen": {
-      "Jan": "nog invullen (dd-mm)",
-      "Salina": "nog invullen (dd-mm)"
-    }
   }
 }
